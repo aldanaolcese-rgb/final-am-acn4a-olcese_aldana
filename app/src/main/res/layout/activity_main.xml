@@ -145,6 +145,12 @@
             android:textStyle="bold"
             android:textColor="#202124" />
 
+        <LinearLayout
+            android:id="@+id/contenedorTurnos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
         <!-- Turno 1 -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -295,6 +301,8 @@
                     android:textSize="13sp" />
 
             </LinearLayout>
+
+        </LinearLayout>
 
         </LinearLayout>
 
