@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
                 LinearLayout nuevoTurno = new LinearLayout(MainActivity.this);
                 nuevoTurno.setOrientation(LinearLayout.HORIZONTAL);
                 nuevoTurno.setPadding(dpToPx(14), dpToPx(14), dpToPx(14), dpToPx(14));
-                nuevoTurno.setBackgroundColor(Color.WHITE);
+                nuevoTurno.setBackgroundColor(getColor(R.color.tempus_surface));
 
                 LinearLayout.LayoutParams parametrosTurno =
                         new LinearLayout.LayoutParams(
@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
                 TextView txtHora = new TextView(MainActivity.this);
                 txtHora.setText("15:30");
                 txtHora.setTextSize(16);
-                txtHora.setTextColor(Color.parseColor("#5046E5"));
+                txtHora.setTextColor(getColor(R.color.tempus_primary));
                 txtHora.setTypeface(null, Typeface.BOLD);
 
                 LinearLayout.LayoutParams parametrosHora =
@@ -79,20 +79,20 @@ public class MainActivity extends AppCompatActivity {
                 TextView txtNombre = new TextView(MainActivity.this);
                 txtNombre.setText("Sofía Martínez");
                 txtNombre.setTextSize(16);
-                txtNombre.setTextColor(Color.parseColor("#202124"));
+                txtNombre.setTextColor(getColor(R.color.tempus_text_primary));
                 txtNombre.setTypeface(null, Typeface.BOLD);
 
 
                 TextView txtModalidad = new TextView(MainActivity.this);
                 txtModalidad.setText("Consulta presencial");
                 txtModalidad.setTextSize(13);
-                txtModalidad.setTextColor(Color.parseColor("#777777"));
+                txtNombre.setTextColor(getColor(R.color.tempus_text_primary));
 
 
                 TextView txtEstado = new TextView(MainActivity.this);
                 txtEstado.setText("● Pendiente");
                 txtEstado.setTextSize(13);
-                txtEstado.setTextColor(Color.parseColor("#E65100"));
+                txtEstado.setTextColor(getColor(R.color.tempus_warning));
 
 
                 datosTurno.addView(txtNombre);

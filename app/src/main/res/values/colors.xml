@@ -2,4 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+
+    <color name="tempus_primary">#C9828E</color>
+    <color name="tempus_primary_light">#E8B4BC</color>
+
+
+    <color name="tempus_background">#FAF6F1</color>
+    <color name="tempus_surface">#FFFDFC</color>
+
+
+    <color name="tempus_text_primary">#3D3535</color>
+    <color name="tempus_text_secondary">#827575</color>
+
+
+    <color name="tempus_success">#668A70</color>
+    <color name="tempus_warning">#C9785C</color>
+
+
 </resources>
