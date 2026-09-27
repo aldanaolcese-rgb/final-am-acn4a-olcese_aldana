@@ -8,7 +8,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/tempus_background"
-    android:padding="24dp"
+    android:padding="@dimen/screen_padding"
     tools:context=".MainActivity">
 
     <ScrollView
@@ -31,8 +31,8 @@
                 android:id="@+id/txtLogo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="TEMPUS"
-                android:textSize="30sp"
+                android:text="@string/tempus_logo"
+                android:textSize="@dimen/text_size_logo"
                 android:textStyle="bold"
                 android:textColor="@color/tempus_primary" />
 
@@ -41,9 +41,9 @@
                 android:id="@+id/txtSlogan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Tu tiempo, organizado."
-                android:textSize="14sp"
+                android:layout_marginTop="@dimen/spacing_xsmall"
+                android:text="@string/tempus_slogan"
+                android:textSize="@dimen/text_size_normal"
                 android:textColor="@color/tempus_text_secondary" />
 
 
@@ -51,9 +51,9 @@
                 android:id="@+id/txtSaludo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
-                android:text="Buenos días, Aldana"
-                android:textSize="22sp"
+                android:layout_marginTop="@dimen/greeting_spacing"
+                android:text="@string/saludo"
+                android:textSize="@dimen/text_size_greeting"
                 android:textStyle="bold"
                 android:textColor="@color/tempus_text_primary" />
 
@@ -62,9 +62,9 @@
                 android:id="@+id/txtFecha"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Lunes, 28 de septiembre"
-                android:textSize="15sp"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:text="@string/fecha"
+                android:textSize="@dimen/text_size_date"
                 android:textColor="@color/tempus_text_secondary" />
 
 
@@ -72,9 +72,9 @@
                 android:id="@+id/txtResumenTitulo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:text="Resumen de hoy"
-                android:textSize="18sp"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:text="@string/resumen_hoy"
+                android:textSize="@dimen/text_size_section"
                 android:textStyle="bold"
                 android:textColor="@color/tempus_text_primary" />
 
@@ -82,10 +82,10 @@
                 android:id="@+id/resumenContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/spacing_large"
                 android:orientation="horizontal"
                 android:background="@color/tempus_surface"
-                android:padding="16dp">
+                android:padding="@dimen/spacing_xlarge">
 
 
                 <LinearLayout
@@ -99,16 +99,16 @@
                         android:id="@+id/txtCantidadTurnos"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="3"
-                        android:textSize="24sp"
+                        android:text="@string/cantidad_turnos"
+                        android:textSize="@dimen/text_size_summary"
                         android:textStyle="bold"
                         android:textColor="@color/tempus_primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Turnos"
-                        android:textSize="14sp"
+                        android:text="@string/turnos"
+                        android:textSize="@dimen/text_size_normal"
                         android:textColor="@color/tempus_text_secondary" />
 
                 </LinearLayout>
@@ -125,16 +125,16 @@
                         android:id="@+id/txtConfirmados"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="2"
-                        android:textSize="24sp"
+                        android:text="@string/cantidad_confirmados"
+                        android:textSize="@dimen/text_size_summary"
                         android:textStyle="bold"
                         android:textColor="@color/tempus_primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Confirmados"
-                        android:textSize="14sp"
+                        android:text="@string/confirmados"
+                        android:textSize="@dimen/text_size_normal"
                         android:textColor="@color/tempus_text_secondary" />
 
                 </LinearLayout>
@@ -146,9 +146,9 @@
                 android:id="@+id/txtProximosTurnos"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:text="Próximos turnos"
-                android:textSize="18sp"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:text="@string/proximos_turnos"
+                android:textSize="@dimen/text_size_section"
                 android:textStyle="bold"
                 android:textColor="@color/tempus_text_primary" />
 
@@ -163,17 +163,17 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="@dimen/spacing_large"
                     android:background="@color/tempus_surface"
                     android:orientation="horizontal"
-                    android:padding="14dp">
+                    android:padding="@dimen/appointment_card_padding">
 
                     <TextView
-                        android:layout_width="60dp"
+                        android:layout_width="@dimen/appointment_time_width"
                         android:layout_height="wrap_content"
-                        android:text="09:00"
+                        android:text="@string/hora_maria"
                         android:textColor="@color/tempus_primary"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/text_size_body"
                         android:textStyle="bold" />
 
                     <LinearLayout
@@ -185,26 +185,26 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="María González"
+                            android:text="@string/nombre_maria"
                             android:textColor="@color/tempus_text_primary"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/text_size_body"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="Consulta presencial"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:text="@string/consulta_presencial"
                             android:textColor="@color/tempus_text_secondary"
-                            android:textSize="13sp" />
+                            android:textSize="@dimen/text_size_small" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="✓ Confirmado"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:text="@string/estado_confirmado"
                             android:textColor="@color/tempus_success"
-                            android:textSize="13sp" />
+                            android:textSize="@dimen/text_size_small" />
 
                     </LinearLayout>
 
@@ -214,17 +214,17 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="@dimen/spacing_medium"
                     android:background="@color/tempus_surface"
                     android:orientation="horizontal"
-                    android:padding="14dp">
+                    android:padding="@dimen/appointment_card_padding">
 
                     <TextView
-                        android:layout_width="60dp"
+                        android:layout_width="@dimen/appointment_time_width"
                         android:layout_height="wrap_content"
-                        android:text="10:30"
+                        android:text="@string/hora_lucas"
                         android:textColor="@color/tempus_primary"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/text_size_body"
                         android:textStyle="bold" />
 
                     <LinearLayout
@@ -236,26 +236,26 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Lucas Fernández"
+                            android:text="@string/nombre_lucas"
                             android:textColor="@color/tempus_text_primary"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/text_size_body"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="Consulta virtual"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:text="@string/consulta_virtual"
                             android:textColor="@color/tempus_text_secondary"
-                            android:textSize="13sp" />
+                            android:textSize="@dimen/text_size_small" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="✓ Confirmado"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:text="@string/estado_confirmado"
                             android:textColor="@color/tempus_success"
-                            android:textSize="13sp" />
+                            android:textSize="@dimen/text_size_small" />
 
                     </LinearLayout>
 
@@ -265,17 +265,17 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="@dimen/spacing_medium"
                     android:background="@color/tempus_surface"
                     android:orientation="horizontal"
-                    android:padding="14dp">
+                    android:padding="@dimen/appointment_card_padding">
 
                     <TextView
-                        android:layout_width="60dp"
+                        android:layout_width="@dimen/appointment_time_width"
                         android:layout_height="wrap_content"
-                        android:text="12:00"
+                        android:text="@string/hora_camila"
                         android:textColor="@color/tempus_primary"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/text_size_body"
                         android:textStyle="bold" />
 
                     <LinearLayout
@@ -287,26 +287,26 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Camila Rodríguez"
+                            android:text="@string/nombre_camila"
                             android:textColor="@color/tempus_text_primary"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/text_size_body"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="Consulta presencial"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:text="@string/consulta_presencial"
                             android:textColor="@color/tempus_text_secondary"
-                            android:textSize="13sp" />
+                            android:textSize="@dimen/text_size_small" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="● Pendiente"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:text="@string/estado_pendiente"
                             android:textColor="@color/tempus_warning"
-                            android:textSize="13sp" />
+                            android:textSize="@dimen/text_size_small" />
 
                     </LinearLayout>
 
@@ -319,9 +319,9 @@
                 android:id="@+id/btnAgregarTurno"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="24dp"
-                android:text="+ AGREGAR TURNO" />
+                android:layout_marginTop="@dimen/spacing_xxlarge"
+                android:layout_marginBottom="@dimen/screen_padding"
+                android:text="@string/agregar_turno" />
 
         </LinearLayout>
 

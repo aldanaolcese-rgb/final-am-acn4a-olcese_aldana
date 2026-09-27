@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <dimen name="spacing_xsmall">2dp</dimen>
+    <dimen name="spacing_small">4dp</dimen>
+    <dimen name="spacing_medium">8dp</dimen>
+    <dimen name="spacing_large">12dp</dimen>
+    <dimen name="spacing_xlarge">16dp</dimen>
+    <dimen name="spacing_xxlarge">20dp</dimen>
+    <dimen name="screen_padding">24dp</dimen>
+    <dimen name="section_spacing">28dp</dimen>
+    <dimen name="greeting_spacing">32dp</dimen>
+
+
+    <dimen name="appointment_card_padding">14dp</dimen>
+    <dimen name="appointment_time_width">60dp</dimen>
+
+
+    <dimen name="text_size_small">13sp</dimen>
+    <dimen name="text_size_normal">14sp</dimen>
+    <dimen name="text_size_date">15sp</dimen>
+    <dimen name="text_size_body">16sp</dimen>
+    <dimen name="text_size_section">18sp</dimen>
+    <dimen name="text_size_greeting">22sp</dimen>
+    <dimen name="text_size_summary">24sp</dimen>
+    <dimen name="text_size_logo">30sp</dimen>
+
+</resources>

@@ -1,3 +1,47 @@
 <resources>
-    <string name="app_name">Demo 2026</string>
+
+
+    <string name="app_name">Tempus</string>
+
+
+    <string name="tempus_logo">TEMPUS</string>
+    <string name="tempus_slogan">Tu tiempo, organizado.</string>
+    <string name="saludo">Buenos días, Aldana</string>
+    <string name="fecha">Lunes, 28 de septiembre</string>
+
+
+    <string name="resumen_hoy">Resumen de hoy</string>
+    <string name="cantidad_turnos">3</string>
+    <string name="cantidad_confirmados">2</string>
+    <string name="turnos">Turnos</string>
+    <string name="confirmados">Confirmados</string>
+
+
+    <string name="proximos_turnos">Próximos turnos</string>
+
+
+    <string name="hora_maria">09:00</string>
+    <string name="nombre_maria">María González</string>
+    <string name="consulta_presencial">Consulta presencial</string>
+
+
+    <string name="hora_lucas">10:30</string>
+    <string name="nombre_lucas">Lucas Fernández</string>
+    <string name="consulta_virtual">Consulta virtual</string>
+
+
+    <string name="hora_camila">12:00</string>
+    <string name="nombre_camila">Camila Rodríguez</string>
+
+
+    <string name="estado_confirmado">✓ Confirmado</string>
+    <string name="estado_pendiente">● Pendiente</string>
+
+
+    <string name="agregar_turno">+ AGREGAR TURNO</string>
+
+
+    <string name="hora_sofia">15:30</string>
+    <string name="nombre_sofia">Sofía Martínez</string>
+
 </resources>
