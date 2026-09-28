@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,6 +15,22 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+
+    private String[][] nuevosTurnos = {
+            {"15:30", "Sofía Martínez", "Consulta presencial", "Pendiente"},
+            {"16:30", "Martín López", "Consulta virtual", "Confirmado"},
+            {"17:15", "Valentina Gómez", "Consulta presencial", "Pendiente"}
+    };
+
+
+    private int proximoTurno = 0;
+
+
+    private int cantidadTurnos = 3;
+    private int cantidadConfirmados = 2;
+    private int cantidadPendientes = 1;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,131 +41,217 @@ public class MainActivity extends AppCompatActivity {
 
         Button btnAgregarTurno = findViewById(R.id.btnAgregarTurno);
         LinearLayout contenedorTurnos = findViewById(R.id.contenedorTurnos);
+        TextView txtCantidadTurnos = findViewById(R.id.txtCantidadTurnos);
+        TextView txtConfirmados = findViewById(R.id.txtConfirmados);
+        TextView txtPendientes = findViewById(R.id.txtPendientes);
+
 
         btnAgregarTurno.setOnClickListener(new View.OnClickListener() {
+
             @Override
             public void onClick(View v) {
 
 
-                int paddingTarjeta = getResources().getDimensionPixelSize(
-                        R.dimen.appointment_card_padding
-                );
+                if (proximoTurno < nuevosTurnos.length) {
 
-                int margenTurno = getResources().getDimensionPixelSize(
-                        R.dimen.spacing_medium
-                );
-
-                int anchoHora = getResources().getDimensionPixelSize(
-                        R.dimen.appointment_time_width
-                );
+                    String hora = nuevosTurnos[proximoTurno][0];
+                    String nombre = nuevosTurnos[proximoTurno][1];
+                    String modalidad = nuevosTurnos[proximoTurno][2];
+                    String estado = nuevosTurnos[proximoTurno][3];
 
 
 
-                LinearLayout nuevoTurno = new LinearLayout(MainActivity.this);
-                nuevoTurno.setOrientation(LinearLayout.HORIZONTAL);
+                    int paddingTarjeta =
+                            getResources().getDimensionPixelSize(
+                                    R.dimen.appointment_card_padding
+                            );
 
-                nuevoTurno.setPadding(
-                        paddingTarjeta,
-                        paddingTarjeta,
-                        paddingTarjeta,
-                        paddingTarjeta
-                );
+                    int margenTurno =
+                            getResources().getDimensionPixelSize(
+                                    R.dimen.spacing_medium
+                            );
 
-                nuevoTurno.setBackgroundResource(R.drawable.bg_card);
+                    int anchoHora =
+                            getResources().getDimensionPixelSize(
+                                    R.dimen.appointment_time_width
+                            );
 
-                LinearLayout.LayoutParams parametrosTurno =
-                        new LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
+
+
+                    LinearLayout nuevoTurno =
+                            new LinearLayout(MainActivity.this);
+
+                    nuevoTurno.setOrientation(LinearLayout.HORIZONTAL);
+
+                    nuevoTurno.setPadding(
+                            paddingTarjeta,
+                            paddingTarjeta,
+                            paddingTarjeta,
+                            paddingTarjeta
+                    );
+
+
+                    nuevoTurno.setBackgroundResource(
+                            R.drawable.bg_card
+                    );
+
+
+                    LinearLayout.LayoutParams parametrosTurno =
+                            new LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.MATCH_PARENT,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                            );
+
+                    parametrosTurno.setMargins(
+                            0,
+                            margenTurno,
+                            0,
+                            0
+                    );
+
+                    nuevoTurno.setLayoutParams(parametrosTurno);
+
+
+
+                    TextView txtHora =
+                            new TextView(MainActivity.this);
+
+                    txtHora.setText(hora);
+                    txtHora.setTextSize(16);
+                    txtHora.setTextColor(
+                            getColor(R.color.tempus_primary)
+                    );
+                    txtHora.setTypeface(null, Typeface.BOLD);
+
+
+                    LinearLayout.LayoutParams parametrosHora =
+                            new LinearLayout.LayoutParams(
+                                    anchoHora,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                            );
+
+                    txtHora.setLayoutParams(parametrosHora);
+
+
+
+                    LinearLayout datosTurno =
+                            new LinearLayout(MainActivity.this);
+
+                    datosTurno.setOrientation(
+                            LinearLayout.VERTICAL
+                    );
+
+
+                    LinearLayout.LayoutParams parametrosDatos =
+                            new LinearLayout.LayoutParams(
+                                    0,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                                    1
+                            );
+
+                    datosTurno.setLayoutParams(parametrosDatos);
+
+
+
+                    TextView txtNombre =
+                            new TextView(MainActivity.this);
+
+                    txtNombre.setText(nombre);
+                    txtNombre.setTextSize(16);
+                    txtNombre.setTextColor(
+                            getColor(R.color.tempus_text_primary)
+                    );
+                    txtNombre.setTypeface(null, Typeface.BOLD);
+
+
+
+                    TextView txtModalidad =
+                            new TextView(MainActivity.this);
+
+                    txtModalidad.setText(modalidad);
+                    txtModalidad.setTextSize(13);
+                    txtModalidad.setTextColor(
+                            getColor(R.color.tempus_text_secondary)
+                    );
+
+
+
+                    TextView txtEstado =
+                            new TextView(MainActivity.this);
+
+                    txtEstado.setText(estado);
+                    txtEstado.setTextSize(13);
+
+
+
+                    if (estado.equals("Confirmado")) {
+
+                        txtEstado.setTextColor(
+                                getColor(R.color.tempus_success)
                         );
 
-                parametrosTurno.setMargins(
-                        0,
-                        margenTurno,
-                        0,
-                        0
-                );
+                    } else {
 
-                nuevoTurno.setLayoutParams(parametrosTurno);
+                        txtEstado.setTextColor(
+                                getColor(R.color.tempus_warning)
+                        );
+                    }
 
 
 
-                TextView txtHora = new TextView(MainActivity.this);
-                txtHora.setText(getString(R.string.hora_sofia));
-                txtHora.setTextSize(16);
-                txtHora.setTextColor(
-                        getColor(R.color.tempus_primary)
-                );
-                txtHora.setTypeface(null, Typeface.BOLD);
+                    datosTurno.addView(txtNombre);
+                    datosTurno.addView(txtModalidad);
+                    datosTurno.addView(txtEstado);
 
-                LinearLayout.LayoutParams parametrosHora =
-                        new LinearLayout.LayoutParams(
-                                anchoHora,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
+
+
+                    nuevoTurno.addView(txtHora);
+                    nuevoTurno.addView(datosTurno);
+
+
+
+                    contenedorTurnos.addView(nuevoTurno);
+
+
+
+                    cantidadTurnos++;
+
+                    txtCantidadTurnos.setText(
+                            String.valueOf(cantidadTurnos)
+                    );
+
+
+
+                    if (estado.equals("Confirmado")) {
+
+                        cantidadConfirmados++;
+
+                        txtConfirmados.setText(
+                                String.valueOf(cantidadConfirmados)
                         );
 
-                txtHora.setLayoutParams(parametrosHora);
+                    } else {
 
+                        cantidadPendientes++;
 
-
-                LinearLayout datosTurno = new LinearLayout(MainActivity.this);
-                datosTurno.setOrientation(LinearLayout.VERTICAL);
-
-                LinearLayout.LayoutParams parametrosDatos =
-                        new LinearLayout.LayoutParams(
-                                0,
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                1
+                        txtPendientes.setText(
+                                String.valueOf(cantidadPendientes)
                         );
-
-                datosTurno.setLayoutParams(parametrosDatos);
-
-
-
-                TextView txtNombre = new TextView(MainActivity.this);
-                txtNombre.setText(getString(R.string.nombre_sofia));
-                txtNombre.setTextSize(16);
-                txtNombre.setTextColor(
-                        getColor(R.color.tempus_text_primary)
-                );
-                txtNombre.setTypeface(null, Typeface.BOLD);
+                    }
 
 
 
-                TextView txtModalidad = new TextView(MainActivity.this);
-                txtModalidad.setText(
-                        getString(R.string.consulta_presencial)
-                );
-                txtModalidad.setTextSize(13);
-                txtModalidad.setTextColor(
-                        getColor(R.color.tempus_text_secondary)
-                );
+                    proximoTurno++;
+
+                } else {
 
 
-
-                TextView txtEstado = new TextView(MainActivity.this);
-                txtEstado.setText(
-                        getString(R.string.estado_pendiente)
-                );
-                txtEstado.setTextSize(13);
-                txtEstado.setTextColor(
-                        getColor(R.color.tempus_warning)
-                );
-
-
-
-                datosTurno.addView(txtNombre);
-                datosTurno.addView(txtModalidad);
-                datosTurno.addView(txtEstado);
-
-
-
-                nuevoTurno.addView(txtHora);
-                nuevoTurno.addView(datosTurno);
-
-
-
-                contenedorTurnos.addView(nuevoTurno);
+                    Toast.makeText(
+                            MainActivity.this,
+                            "No hay más turnos para agregar",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
             }
         });
 
