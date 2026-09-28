@@ -52,13 +52,13 @@
     <string name="pendientes">Pendiente</string>
     <string name="cantidad_pendientes">1</string>
 
-    <!-- Navegación inferior -->
+
     <string name="nav_agenda">Agenda</string>
     <string name="nav_pacientes">Pacientes</string>
     <string name="nav_estadisticas">Estadísticas</string>
     <string name="nav_configuracion">Configuración</string>
 
-    <!-- Mensaje de navegación -->
+
     <string name="mensaje_mantenimiento">Función en mantenimiento</string>
 
 </resources>
