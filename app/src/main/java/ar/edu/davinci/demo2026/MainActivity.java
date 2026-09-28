@@ -54,9 +54,7 @@ public class MainActivity extends AppCompatActivity {
                         paddingTarjeta
                 );
 
-                nuevoTurno.setBackgroundColor(
-                        getColor(R.color.tempus_surface)
-                );
+                nuevoTurno.setBackgroundResource(R.drawable.bg_card);
 
                 LinearLayout.LayoutParams parametrosTurno =
                         new LinearLayout.LayoutParams(

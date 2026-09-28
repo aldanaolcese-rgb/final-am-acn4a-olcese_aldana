@@ -44,4 +44,12 @@
     <string name="hora_sofia">15:30</string>
     <string name="nombre_sofia">Sofía Martínez</string>
 
+    <string name="nombre_usuario">Aldana</string>
+    <string name="foto_perfil">Foto de perfil de Aldana</string>
+
+
+    <string name="turnos_hoy">Turnos hoy</string>
+    <string name="pendientes">Pendiente</string>
+    <string name="cantidad_pendientes">1</string>
+
 </resources>
