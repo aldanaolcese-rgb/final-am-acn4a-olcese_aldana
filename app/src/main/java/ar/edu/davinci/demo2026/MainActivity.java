@@ -44,7 +44,27 @@ public class MainActivity extends AppCompatActivity {
         TextView txtCantidadTurnos = findViewById(R.id.txtCantidadTurnos);
         TextView txtConfirmados = findViewById(R.id.txtConfirmados);
         TextView txtPendientes = findViewById(R.id.txtPendientes);
+        LinearLayout navAgenda = findViewById(R.id.navAgenda);
+        LinearLayout navPacientes = findViewById(R.id.navPacientes);
+        LinearLayout navEstadisticas = findViewById(R.id.navEstadisticas);
+        LinearLayout navConfiguracion = findViewById(R.id.navConfiguracion);
 
+        View.OnClickListener mantenimientoListener = new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Toast.makeText(
+                        MainActivity.this,
+                        getString(R.string.mensaje_mantenimiento),
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+        };
+
+        navAgenda.setOnClickListener(mantenimientoListener);
+        navPacientes.setOnClickListener(mantenimientoListener);
+        navEstadisticas.setOnClickListener(mantenimientoListener);
+        navConfiguracion.setOnClickListener(mantenimientoListener);
 
         btnAgregarTurno.setOnClickListener(new View.OnClickListener() {
 
