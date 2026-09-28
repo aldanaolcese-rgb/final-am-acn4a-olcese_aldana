@@ -8,8 +8,8 @@
     <dimen name="spacing_large">12dp</dimen>
     <dimen name="spacing_xlarge">16dp</dimen>
     <dimen name="spacing_xxlarge">20dp</dimen>
-    <dimen name="screen_padding">24dp</dimen>
-    <dimen name="section_spacing">28dp</dimen>
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="section_spacing">20dp</dimen>
     <dimen name="greeting_spacing">32dp</dimen>
 
 
@@ -18,6 +18,7 @@
 
 
     <dimen name="text_size_small">13sp</dimen>
+    <dimen name="text_size_summary_label">11sp</dimen>
     <dimen name="text_size_normal">14sp</dimen>
     <dimen name="text_size_date">15sp</dimen>
     <dimen name="text_size_body">16sp</dimen>
@@ -28,12 +29,12 @@
 
 
     <dimen name="profile_header_padding">16dp</dimen>
-    <dimen name="profile_image_size">72dp</dimen>
+    <dimen name="profile_image_size">60dp</dimen>
 
 
     <dimen name="card_radius">20dp</dimen>
-    <dimen name="profile_header_height">112dp</dimen>
-    <dimen name="summary_card_padding">12dp</dimen>
+    <dimen name="profile_header_height">96dp</dimen>
+    <dimen name="summary_card_padding">10dp</dimen>
     <dimen name="summary_card_spacing">6dp</dimen>
 
 </resources>

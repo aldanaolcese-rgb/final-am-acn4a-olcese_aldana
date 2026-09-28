@@ -57,8 +57,7 @@
                     android:layout_marginStart="@dimen/spacing_xlarge"
                     android:text="@string/nombre_usuario"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/text_size_greeting"
-                    android:textStyle="bold" />
+                    android:textSize="@dimen/text_size_greeting" />
 
             </LinearLayout>
 
@@ -134,7 +133,7 @@
                         android:gravity="center"
                         android:text="@string/turnos_hoy"
                         android:textColor="@color/tempus_text_secondary"
-                        android:textSize="@dimen/text_size_small" />
+                        android:textSize="@dimen/text_size_summary_label" />
 
                 </LinearLayout>
 
@@ -168,7 +167,7 @@
                         android:gravity="center"
                         android:text="@string/confirmados"
                         android:textColor="@color/tempus_text_secondary"
-                        android:textSize="@dimen/text_size_small" />
+                        android:textSize="@dimen/text_size_summary_label" />
 
                 </LinearLayout>
 
@@ -201,7 +200,7 @@
                         android:gravity="center"
                         android:text="@string/pendientes"
                         android:textColor="@color/tempus_text_secondary"
-                        android:textSize="@dimen/text_size_small" />
+                        android:textSize="@dimen/text_size_summary_label" />
 
                 </LinearLayout>
 
@@ -438,7 +437,7 @@
                 android:layout_height="24dp"
                 android:contentDescription="@string/nav_agenda"
                 android:src="@android:drawable/ic_menu_my_calendar"
-                android:tint="@color/tempus_primary" />
+                app:tint="@color/tempus_primary" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -469,7 +468,7 @@
                 android:layout_height="24dp"
                 android:contentDescription="@string/nav_pacientes"
                 android:src="@android:drawable/ic_menu_myplaces"
-                android:tint="@color/tempus_text_secondary" />
+                app:tint="@color/tempus_text_secondary" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -499,7 +498,7 @@
                 android:layout_height="24dp"
                 android:contentDescription="@string/nav_estadisticas"
                 android:src="@android:drawable/ic_menu_sort_by_size"
-                android:tint="@color/tempus_text_secondary" />
+                app:tint="@color/tempus_text_secondary" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -529,7 +528,7 @@
                 android:layout_height="24dp"
                 android:contentDescription="@string/nav_configuracion"
                 android:src="@android:drawable/ic_menu_preferences"
-                android:tint="@color/tempus_text_secondary" />
+                app:tint="@color/tempus_text_secondary" />
 
             <TextView
                 android:layout_width="wrap_content"
