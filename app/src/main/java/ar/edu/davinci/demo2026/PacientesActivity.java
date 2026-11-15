@@ -37,13 +37,13 @@ public class PacientesActivity extends AppCompatActivity {
             // No hacemos nada.
         });
 
-        // Pantallas que todavía no creamos.
+
         navEstadisticas.setOnClickListener(v -> {
-            Toast.makeText(
+            Intent intent = new Intent(
                     PacientesActivity.this,
-                    getString(R.string.mensaje_mantenimiento),
-                    Toast.LENGTH_SHORT
-            ).show();
+                    EstadisticasActivity.class
+            );
+            startActivity(intent);
         });
 
         navConfiguracion.setOnClickListener(v -> {

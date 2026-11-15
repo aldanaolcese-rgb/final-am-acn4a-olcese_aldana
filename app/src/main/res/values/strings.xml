@@ -64,4 +64,24 @@
     <string name="paciente_martin">Martín López</string>
     <string name="paciente_valentina">Valentina Gómez</string>
 
+
+    <!-- Pantalla estadisticas -->
+
+    <string name="estadisticas_titulo">Estadísticas</string>
+    <string name="estadisticas_descripcion">Conocé el resumen de tus turnos.</string>
+    <string name="estadisticas_total">Turnos totales</string>
+    <string name="estadisticas_cancelados">Cancelados</string>
+    <string name="estadisticas_porcentaje">Porcentaje de confirmación</string>
+    <string name="estadisticas_modalidades">Modalidad de consultas</string>
+    <string name="estadisticas_presenciales">Presenciales</string>
+    <string name="estadisticas_virtuales">Virtuales</string>
+    <string name="estadisticas_ejemplo">Datos de ejemplo</string>
+    <string name="estadisticas_valor_total">6</string>
+    <string name="estadisticas_valor_confirmados">3</string>
+    <string name="estadisticas_valor_pendientes">3</string>
+    <string name="estadisticas_valor_cancelados">0</string>
+    <string name="estadisticas_valor_porcentaje">50%</string>
+    <string name="estadisticas_valor_presenciales">4</string>
+    <string name="estadisticas_valor_virtuales">2</string>
+
 </resources>

@@ -73,7 +73,14 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        navEstadisticas.setOnClickListener(mantenimientoListener);
+        navEstadisticas.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    EstadisticasActivity.class
+            );
+            startActivity(intent);
+        });
+
         navConfiguracion.setOnClickListener(mantenimientoListener);
 
 
