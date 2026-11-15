@@ -81,7 +81,13 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        navConfiguracion.setOnClickListener(mantenimientoListener);
+        navConfiguracion.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    ConfiguracionActivity.class
+            );
+            startActivity(intent);
+        });
 
 
         btnAgregarTurno.setOnClickListener(new View.OnClickListener() {

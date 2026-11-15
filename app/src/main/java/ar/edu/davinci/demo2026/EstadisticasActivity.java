@@ -52,13 +52,12 @@ public class EstadisticasActivity extends AppCompatActivity {
             // No hacemos nada
         });
 
-        // Configuración todavía no está creada
         navConfiguracion.setOnClickListener(v -> {
-            Toast.makeText(
+            Intent intent = new Intent(
                     EstadisticasActivity.this,
-                    getString(R.string.mensaje_mantenimiento),
-                    Toast.LENGTH_SHORT
-            ).show();
+                    ConfiguracionActivity.class
+            );
+            startActivity(intent);
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(

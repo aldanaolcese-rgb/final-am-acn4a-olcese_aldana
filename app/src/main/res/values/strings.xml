@@ -84,4 +84,17 @@
     <string name="estadisticas_valor_presenciales">4</string>
     <string name="estadisticas_valor_virtuales">2</string>
 
+
+    <!-- Pantalla config -->
+
+    <string name="configuracion_titulo">Configuración</string>
+    <string name="configuracion_descripcion">Personalizá tu experiencia en Tempus.</string>
+    <string name="configuracion_perfil">Mi perfil</string>
+    <string name="configuracion_nombre">Aldana</string>
+    <string name="configuracion_notificaciones">Notificaciones</string>
+    <string name="configuracion_notificaciones_descripcion">Activar o desactivar las notificaciones.</string>
+    <string name="configuracion_acerca_de">Acerca de Tempus</string>
+    <string name="configuracion_version">Versión 1.0</string>
+
+
 </resources>
