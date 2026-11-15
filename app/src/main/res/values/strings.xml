@@ -97,4 +97,25 @@
     <string name="configuracion_version">Versión 1.0</string>
 
 
+    <!-- login -->
+    <string name="login_titulo">Iniciar sesión</string>
+    <string name="login_descripcion">Ingresá a tu cuenta para gestionar tus turnos.</string>
+    <string name="login_correo">Correo electrónico</string>
+    <string name="login_contrasena">Contraseña</string>
+    <string name="login_boton">INICIAR SESIÓN</string>
+    <string name="login_registro">¿No tenés cuenta? Registrate</string>
+    <string name="login_correo_ejemplo">ejemplo@correo.com</string>
+    <string name="login_contrasena_ejemplo">Ingresá tu contraseña</string>
+
+    <!-- registro -->
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_descripcion">Registrate para comenzar a organizar tus turnos.</string>
+    <string name="registro_nombre">Nombre</string>
+    <string name="registro_nombre_ejemplo">Ingresá tu nombre</string>
+    <string name="registro_confirmar_contrasena">Confirmar contraseña</string>
+    <string name="registro_confirmar_ejemplo">Repetí tu contraseña</string>
+    <string name="registro_boton">CREAR CUENTA</string>
+    <string name="registro_ir_login">¿Ya tenés cuenta? Iniciá sesión</string>
+
+
 </resources>

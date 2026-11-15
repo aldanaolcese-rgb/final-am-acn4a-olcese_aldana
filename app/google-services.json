@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "380906395361",
+    "project_id": "tempus-91a52",
+    "storage_bucket": "tempus-91a52.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:380906395361:android:0479116a3590dbb40349a0",
+        "android_client_info": {
+          "package_name": "ar.edu.davinci.demo2026"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLe3x_9I_FUuHC5JQehchESkiqtS7pt6E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

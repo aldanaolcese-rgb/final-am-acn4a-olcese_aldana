@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tempus_background">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <!-- LOGO -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/tempus_logo"
+                android:textColor="@color/tempus_primary"
+                android:textSize="@dimen/text_size_logo"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:gravity="center"
+                android:text="@string/tempus_slogan"
+                android:textColor="@color/tempus_text_secondary"
+                android:textSize="@dimen/text_size_normal" />
+
+            <!-- FORMULARIO -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/greeting_spacing"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/profile_header_padding">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/registro_titulo"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_greeting"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:text="@string/registro_descripcion"
+                    android:textColor="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_normal" />
+
+                <!-- NOMBRE -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/registro_nombre"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_normal" />
+
+                <EditText
+                    android:id="@+id/etNombreRegistro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:hint="@string/registro_nombre_ejemplo"
+                    android:inputType="textPersonName|textCapWords"
+                    android:singleLine="true"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textColorHint="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_body" />
+
+                <!-- CORREO -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/login_correo"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_normal" />
+
+                <EditText
+                    android:id="@+id/etCorreoRegistro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:hint="@string/login_correo_ejemplo"
+                    android:inputType="textEmailAddress"
+                    android:singleLine="true"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textColorHint="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_body" />
+
+                <!-- CONTRASEÑA -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/login_contrasena"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_normal" />
+
+                <EditText
+                    android:id="@+id/etContrasenaRegistro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:hint="@string/login_contrasena_ejemplo"
+                    android:inputType="textPassword"
+                    android:singleLine="true"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textColorHint="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_body" />
+
+                <!-- CONFIRMAR CONTRASEÑA -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/registro_confirmar_contrasena"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_normal" />
+
+                <EditText
+                    android:id="@+id/etConfirmarContrasena"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:hint="@string/registro_confirmar_ejemplo"
+                    android:inputType="textPassword"
+                    android:singleLine="true"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textColorHint="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_body" />
+
+                <!-- CREAR CUENTA -->
+
+                <Button
+                    android:id="@+id/btnCrearCuenta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/greeting_spacing"
+                    android:backgroundTint="@color/tempus_primary"
+                    android:text="@string/registro_boton"
+                    android:textColor="@color/white" />
+
+                <!-- VOLVER AL LOGIN -->
+
+                <TextView
+                    android:id="@+id/txtVolverLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/registro_ir_login"
+                    android:textColor="@color/tempus_primary"
+                    android:textSize="@dimen/text_size_normal" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
