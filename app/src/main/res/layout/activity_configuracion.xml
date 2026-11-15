@@ -135,6 +135,15 @@
 
             </LinearLayout>
 
+            <Button
+                android:id="@+id/btnCerrarSesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:backgroundTint="@color/tempus_primary"
+                android:text="@string/configuracion_cerrar_sesion"
+                android:textColor="@color/white" />
+
         </LinearLayout>
     </ScrollView>
 

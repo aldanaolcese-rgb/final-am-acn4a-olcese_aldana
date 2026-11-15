@@ -2,11 +2,15 @@
 package ar.edu.davinci.demo2026;
 
 import android.content.Intent;
+import android.widget.Button;
+import android.widget.Toast;
+
+import com.google.firebase.auth.FirebaseAuth;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.LinearLayout;
 import android.widget.Switch;
-import android.widget.Toast;
+
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,6 +26,34 @@ public class ConfiguracionActivity extends AppCompatActivity {
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_configuracion);
+
+
+
+        Button btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
+
+        btnCerrarSesion.setOnClickListener(v -> {
+
+            FirebaseAuth.getInstance().signOut();
+
+            Toast.makeText(
+                    ConfiguracionActivity.this,
+                    R.string.configuracion_sesion_cerrada,
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            Intent intent = new Intent(
+                    ConfiguracionActivity.this,
+                    LoginActivity.class
+            );
+
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK
+                            | Intent.FLAG_ACTIVITY_CLEAR_TASK
+            );
+
+            startActivity(intent);
+            finish();
+        });
 
         // Guardamos y recuperamos las preferencias de Tempus.
         SharedPreferences preferencias = getSharedPreferences(

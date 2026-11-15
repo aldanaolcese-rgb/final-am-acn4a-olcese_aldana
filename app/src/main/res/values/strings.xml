@@ -117,5 +117,7 @@
     <string name="registro_boton">CREAR CUENTA</string>
     <string name="registro_ir_login">¿Ya tenés cuenta? Iniciá sesión</string>
 
+    <string name="configuracion_cerrar_sesion">Cerrar sesión</string>
+    <string name="configuracion_sesion_cerrada">Sesión cerrada correctamente</string>
 
 </resources>
