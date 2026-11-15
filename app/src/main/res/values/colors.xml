@@ -4,30 +4,25 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-
+    <!-- Colores principales de Tempus -->
     <color name="tempus_background">#FAF6F1</color>
-
-
     <color name="tempus_primary">#A86461</color>
-
-
     <color name="tempus_profile_header">#A97973</color>
 
-
+    <!-- Fondos de tarjetas -->
     <color name="tempus_surface">#FFFDFC</color>
     <color name="tempus_summary_background">#F7ECE7</color>
 
-
+    <!-- Colores de textos -->
     <color name="tempus_text_primary">#49302D</color>
     <color name="tempus_text_secondary">#897A77</color>
 
-
+    <!-- Estados de turnos -->
     <color name="tempus_success">#4E8A65</color>
     <color name="tempus_success_background">#E4F2E7</color>
 
     <color name="tempus_warning">#B85F5D</color>
     <color name="tempus_warning_background">#F7E4E2</color>
-
 
     <color name="tempus_divider">#E9DFDA</color>
 

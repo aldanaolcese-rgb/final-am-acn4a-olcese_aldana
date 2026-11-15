@@ -1,5 +1,6 @@
 package ar.edu.davinci.demo2026;
 
+import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.View;
@@ -13,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
 
 public class MainActivity extends AppCompatActivity {
 
@@ -61,10 +63,19 @@ public class MainActivity extends AppCompatActivity {
             }
         };
 
-        navAgenda.setOnClickListener(mantenimientoListener);
-        navPacientes.setOnClickListener(mantenimientoListener);
+
+        navAgenda.setOnClickListener(v -> {
+            // Ya estamos en la pantalla Agenda.
+        });
+
+        navPacientes.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, PacientesActivity.class);
+            startActivity(intent);
+        });
+
         navEstadisticas.setOnClickListener(mantenimientoListener);
         navConfiguracion.setOnClickListener(mantenimientoListener);
+
 
         btnAgregarTurno.setOnClickListener(new View.OnClickListener() {
 

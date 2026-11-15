@@ -1,64 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
+    <!-- Aplicación -->
     <string name="app_name">Tempus</string>
-
-
     <string name="tempus_logo">TEMPUS</string>
     <string name="tempus_slogan">Tu tiempo, organizado.</string>
+
+    <!-- Perfil -->
     <string name="saludo">Buenos días, Aldana</string>
     <string name="fecha">Lunes, 28 de septiembre</string>
+    <string name="nombre_usuario">Aldana</string>
+    <string name="foto_perfil">Foto de perfil de Aldana</string>
 
-
+    <!-- Resumen -->
     <string name="resumen_hoy">Resumen de hoy</string>
     <string name="cantidad_turnos">3</string>
     <string name="cantidad_confirmados">2</string>
+    <string name="cantidad_pendientes">1</string>
     <string name="turnos">Turnos</string>
+    <string name="turnos_hoy">Turnos hoy</string>
     <string name="confirmados">Confirmados</string>
+    <string name="pendientes">Pendiente</string>
 
-
+    <!-- Agenda -->
     <string name="proximos_turnos">Próximos turnos</string>
-
 
     <string name="hora_maria">09:00</string>
     <string name="nombre_maria">María González</string>
-    <string name="consulta_presencial">Consulta presencial</string>
-
 
     <string name="hora_lucas">10:30</string>
     <string name="nombre_lucas">Lucas Fernández</string>
-    <string name="consulta_virtual">Consulta virtual</string>
-
 
     <string name="hora_camila">12:00</string>
     <string name="nombre_camila">Camila Rodríguez</string>
 
-
-    <string name="estado_confirmado">✓ Confirmado</string>
-    <string name="estado_pendiente">● Pendiente</string>
-
-
-    <string name="agregar_turno">+ AGREGAR TURNO</string>
-
-
     <string name="hora_sofia">15:30</string>
     <string name="nombre_sofia">Sofía Martínez</string>
 
-    <string name="nombre_usuario">Aldana</string>
-    <string name="foto_perfil">Foto de perfil de Aldana</string>
+    <!-- Tipos de consulta -->
+    <string name="consulta_presencial">Consulta presencial</string>
+    <string name="consulta_virtual">Consulta virtual</string>
 
+    <!-- Estados -->
+    <string name="estado_confirmado">✓ Confirmado</string>
+    <string name="estado_pendiente">● Pendiente</string>
 
-    <string name="turnos_hoy">Turnos hoy</string>
-    <string name="pendientes">Pendiente</string>
-    <string name="cantidad_pendientes">1</string>
+    <!-- Botones y mensajes -->
+    <string name="agregar_turno">+ AGREGAR TURNO</string>
+    <string name="mensaje_mantenimiento">Función en mantenimiento</string>
+    <string name="mensaje_sin_turnos">No hay más turnos para agregar</string>
 
-
+    <!-- Navegación -->
     <string name="nav_agenda">Agenda</string>
     <string name="nav_pacientes">Pacientes</string>
     <string name="nav_estadisticas">Estadísticas</string>
     <string name="nav_configuracion">Configuración</string>
 
+    <!-- Pantalla Pacientes -->
+    <string name="pacientes_titulo">Mis pacientes</string>
+    <string name="pacientes_descripcion">Consultá la información de tus pacientes.</string>
 
-    <string name="mensaje_mantenimiento">Función en mantenimiento</string>
+    <string name="paciente_sofia">Sofía Martínez</string>
+    <string name="paciente_martin">Martín López</string>
+    <string name="paciente_valentina">Valentina Gómez</string>
 
 </resources>

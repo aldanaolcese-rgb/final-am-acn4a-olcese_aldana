@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
+    <!-- Espaciados generales -->
     <dimen name="spacing_xsmall">2dp</dimen>
     <dimen name="spacing_small">4dp</dimen>
     <dimen name="spacing_medium">8dp</dimen>
     <dimen name="spacing_large">12dp</dimen>
     <dimen name="spacing_xlarge">16dp</dimen>
     <dimen name="spacing_xxlarge">20dp</dimen>
+
     <dimen name="screen_padding">20dp</dimen>
     <dimen name="section_spacing">19dp</dimen>
     <dimen name="greeting_spacing">32dp</dimen>
 
-
+    <!-- Tarjetas de turnos -->
     <dimen name="appointment_card_padding">14dp</dimen>
     <dimen name="appointment_time_width">60dp</dimen>
 
-
+    <!-- Tamaños de texto -->
     <dimen name="text_size_small">13sp</dimen>
     <dimen name="text_size_summary_label">11sp</dimen>
     <dimen name="text_size_normal">14sp</dimen>
@@ -27,14 +28,18 @@
     <dimen name="text_size_summary">24sp</dimen>
     <dimen name="text_size_logo">30sp</dimen>
 
-
+    <!-- Perfil -->
     <dimen name="profile_header_padding">16dp</dimen>
     <dimen name="profile_image_size">60dp</dimen>
-
-
-    <dimen name="card_radius">20dp</dimen>
     <dimen name="profile_header_height">96dp</dimen>
+
+    <!-- Tarjetas de resumen -->
+    <dimen name="card_radius">20dp</dimen>
     <dimen name="summary_card_padding">10dp</dimen>
     <dimen name="summary_card_spacing">6dp</dimen>
+
+    <!-- Barra de navegación -->
+    <dimen name="bottom_navigation_height">78dp</dimen>
+    <dimen name="bottom_navigation_icon_size">24dp</dimen>
 
 </resources>
