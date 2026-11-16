@@ -1,6 +1,7 @@
 package ar.edu.davinci.demo2026;
 
 import android.content.Intent;
+import com.google.firebase.auth.FirebaseAuth;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.View;
@@ -320,4 +321,33 @@ public class MainActivity extends AppCompatActivity {
                 }
         );
     }
+
+
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        // Comprobamos si hay un usuario autenticado.
+        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+
+            // Si no hay sesión, volvemos a Login.
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    LoginActivity.class
+            );
+
+            // Eliminamos las pantallas anteriores.
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK
+                            | Intent.FLAG_ACTIVITY_CLEAR_TASK
+            );
+
+            startActivity(intent);
+            finish();
+        }
+    }
+
+
+
 }
