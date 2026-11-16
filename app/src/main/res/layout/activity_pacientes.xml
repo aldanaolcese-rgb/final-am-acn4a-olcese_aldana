@@ -43,89 +43,42 @@
                 android:textColor="@color/tempus_text_secondary"
                 android:textSize="@dimen/text_size_normal" />
 
-            <!-- PACIENTE SOFÍA -->
+            <!-- BOTÓN AGREGAR PACIENTE -->
 
-            <LinearLayout
+            <Button
+                android:id="@+id/btnAgregarPaciente"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/section_spacing"
-                android:background="@drawable/bg_card"
-                android:orientation="vertical"
-                android:padding="@dimen/profile_header_padding">
+                android:backgroundTint="@color/tempus_primary"
+                android:text="@string/pacientes_agregar"
+                android:textColor="@color/white" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/paciente_sofia"
-                    android:textColor="@color/tempus_text_primary"
-                    android:textSize="@dimen/text_size_section"
-                    android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_medium"
-                    android:text="@string/consulta_presencial"
-                    android:textColor="@color/tempus_primary"
-                    android:textSize="@dimen/text_size_normal" />
-
-            </LinearLayout>
-
-            <!-- PACIENTE MARTÍN -->
+            <!-- LISTA DE PACIENTES GUARDADOS EN FIREBASE -->
 
             <LinearLayout
+                android:id="@+id/contenedorPacientes"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_large"
-                android:background="@drawable/bg_card"
                 android:orientation="vertical"
-                android:padding="@dimen/profile_header_padding">
+                android:layout_marginTop="@dimen/section_spacing" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/paciente_martin"
-                    android:textColor="@color/tempus_text_primary"
-                    android:textSize="@dimen/text_size_section"
-                    android:textStyle="bold" />
+            <!-- MENSAJE CUANDO NO HAY PACIENTES -->
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_medium"
-                    android:text="@string/consulta_virtual"
-                    android:textColor="@color/tempus_primary"
-                    android:textSize="@dimen/text_size_normal" />
-
-            </LinearLayout>
-
-            <!-- PACIENTE VALENTINA -->
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtSinPacientes"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_large"
-                android:background="@drawable/bg_card"
-                android:orientation="vertical"
-                android:padding="@dimen/profile_header_padding">
+                android:layout_marginTop="@dimen/section_spacing"
+                android:gravity="center"
+                android:padding="@dimen/profile_header_padding"
+                android:text="@string/pacientes_vacio"
+                android:textColor="@color/tempus_text_secondary"
+                android:textSize="@dimen/text_size_normal"
+                android:visibility="gone" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/paciente_valentina"
-                    android:textColor="@color/tempus_text_primary"
-                    android:textSize="@dimen/text_size_section"
-                    android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_medium"
-                    android:text="@string/consulta_presencial"
-                    android:textColor="@color/tempus_primary"
-                    android:textSize="@dimen/text_size_normal" />
-
-            </LinearLayout>
 
         </LinearLayout>
 

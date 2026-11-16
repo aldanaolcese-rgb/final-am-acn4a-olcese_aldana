@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tempus_background">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <!-- ENCABEZADO -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/agregar_paciente_titulo"
+                android:textColor="@color/tempus_text_primary"
+                android:textSize="@dimen/text_size_greeting"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_medium"
+                android:text="@string/agregar_paciente_descripcion"
+                android:textColor="@color/tempus_text_secondary"
+                android:textSize="@dimen/text_size_normal" />
+
+            <!-- TARJETA DEL FORMULARIO -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/profile_header_padding">
+
+                <!-- NOMBRE COMPLETO -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/paciente_nombre_label"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_normal" />
+
+                <EditText
+                    android:id="@+id/etNombrePaciente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:hint="@string/paciente_nombre_hint"
+                    android:inputType="textPersonName|textCapWords"
+                    android:singleLine="true"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textColorHint="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_body" />
+
+                <!-- DNI -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/paciente_dni_label"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_normal" />
+
+                <EditText
+                    android:id="@+id/etDniPaciente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:hint="@string/paciente_dni_hint"
+                    android:inputType="number"
+                    android:maxLength="8"
+                    android:singleLine="true"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textColorHint="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_body" />
+
+                <!-- TELÉFONO -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/paciente_telefono_label"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_normal" />
+
+                <EditText
+                    android:id="@+id/etTelefonoPaciente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:hint="@string/paciente_telefono_hint"
+                    android:inputType="phone"
+                    android:singleLine="true"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textColorHint="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_body" />
+
+                <!-- CORREO ELECTRÓNICO -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/paciente_correo_label"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_normal" />
+
+                <EditText
+                    android:id="@+id/etCorreoPaciente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:hint="@string/paciente_correo_hint"
+                    android:inputType="textEmailAddress"
+                    android:singleLine="true"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textColorHint="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_body" />
+
+                <!-- CAMPOS OBLIGATORIOS -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/paciente_campos_obligatorios"
+                    android:textColor="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_small" />
+
+                <!-- GUARDAR -->
+
+                <Button
+                    android:id="@+id/btnGuardarPaciente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/greeting_spacing"
+                    android:backgroundTint="@color/tempus_primary"
+                    android:text="@string/paciente_guardar"
+                    android:textColor="@color/white" />
+
+                <!-- CANCELAR -->
+
+                <Button
+                    android:id="@+id/btnCancelarPaciente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:backgroundTint="@color/tempus_summary_background"
+                    android:text="@string/paciente_cancelar"
+                    android:textColor="@color/tempus_text_primary" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

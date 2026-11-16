@@ -120,4 +120,28 @@
     <string name="configuracion_cerrar_sesion">Cerrar sesión</string>
     <string name="configuracion_sesion_cerrada">Sesión cerrada correctamente</string>
 
+
+    <!-- AGREGAR PACIENTE -->
+
+    <string name="agregar_paciente_titulo">Agregar paciente</string>
+    <string name="agregar_paciente_descripcion">Completá los datos para registrar un nuevo paciente.</string>
+
+    <string name="paciente_nombre_label">Nombre completo *</string>
+    <string name="paciente_nombre_hint">Ej. María González</string>
+
+    <string name="paciente_dni_label">DNI *</string>
+    <string name="paciente_dni_hint">Ej. 12345678</string>
+
+    <string name="paciente_telefono_label">Teléfono *</string>
+    <string name="paciente_telefono_hint">Ej. 11 1234-5678</string>
+
+    <string name="paciente_correo_label">Correo electrónico (opcional)</string>
+    <string name="paciente_correo_hint">Ej. maria@correo.com</string>
+
+    <string name="paciente_guardar">GUARDAR PACIENTE</string>
+    <string name="paciente_cancelar">Cancelar</string>
+    <string name="paciente_campos_obligatorios">* Campos obligatorios</string>
+    <string name="pacientes_agregar">+ AGREGAR PACIENTE</string>
+    <string name="pacientes_vacio">Todavía no tenés pacientes registrados. Presioná Agregar paciente para comenzar.</string>
+
 </resources>
