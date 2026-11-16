@@ -29,6 +29,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/agregar_paciente_titulo"
+                android:id="@+id/txtTituloFormularioPaciente"
                 android:textColor="@color/tempus_text_primary"
                 android:textSize="@dimen/text_size_greeting"
                 android:textStyle="bold" />

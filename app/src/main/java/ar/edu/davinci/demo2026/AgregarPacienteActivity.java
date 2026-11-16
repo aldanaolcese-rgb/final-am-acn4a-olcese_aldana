@@ -7,6 +7,7 @@ import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -30,6 +31,9 @@ public class AgregarPacienteActivity extends AppCompatActivity {
     private FirebaseAuth firebaseAuth;
     private FirebaseFirestore db;
 
+    private boolean modoEdicion = false;
+    private String pacienteId;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -49,6 +53,33 @@ public class AgregarPacienteActivity extends AppCompatActivity {
         btnGuardarPaciente.setOnClickListener(v -> guardarPaciente());
 
         btnCancelarPaciente.setOnClickListener(v -> finish());
+
+        // Comprobamos si abrimos el formulario para editar.
+        modoEdicion = getIntent().getBooleanExtra("modoEdicion", false);
+
+        if (modoEdicion) {
+
+            pacienteId = getIntent().getStringExtra("pacienteId");
+
+            String nombre = getIntent().getStringExtra("nombre");
+            String dni = getIntent().getStringExtra("dni");
+            String telefono = getIntent().getStringExtra("telefono");
+            String correo = getIntent().getStringExtra("correo");
+
+            // Cargamos los datos actuales del paciente.
+            etNombrePaciente.setText(nombre);
+            etDniPaciente.setText(dni);
+            etTelefonoPaciente.setText(telefono);
+            etCorreoPaciente.setText(correo);
+
+            // No permitimos modificar el DNI.
+            etDniPaciente.setEnabled(false);
+
+            // Cambiamos los textos del formulario.
+            TextView txtTitulo = findViewById(R.id.txtTituloFormularioPaciente);
+            txtTitulo.setText(R.string.paciente_editar_titulo);
+            btnGuardarPaciente.setText(R.string.paciente_actualizar);
+        }
     }
 
     @Override
@@ -113,6 +144,54 @@ public class AgregarPacienteActivity extends AppCompatActivity {
                     "Tu sesión finalizó. Iniciá sesión nuevamente.",
                     Toast.LENGTH_LONG
             ).show();
+            return;
+        }
+
+        // Si estamos editando, actualizamos el paciente existente.
+        if (modoEdicion) {
+
+            if (pacienteId == null || pacienteId.isEmpty()) {
+                Toast.makeText(
+                        this,
+                        "No se pudo identificar al paciente",
+                        Toast.LENGTH_SHORT
+                ).show();
+                return;
+            }
+
+            Map<String, Object> cambios = new HashMap<>();
+            cambios.put("nombre", nombre);
+            cambios.put("telefono", telefono);
+            cambios.put("correo", correo);
+
+            btnGuardarPaciente.setEnabled(false);
+
+            db.collection("usuarios")
+                    .document(usuario.getUid())
+                    .collection("pacientes")
+                    .document(pacienteId)
+                    .update(cambios)
+                    .addOnSuccessListener(unused -> {
+
+                        Toast.makeText(
+                                this,
+                                "Paciente actualizado correctamente",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        finish();
+                    })
+                    .addOnFailureListener(e -> {
+
+                        btnGuardarPaciente.setEnabled(true);
+
+                        Toast.makeText(
+                                this,
+                                "Error al actualizar: " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    });
+
             return;
         }
 

@@ -21,6 +21,7 @@ import android.graphics.drawable.GradientDrawable;
 
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import androidx.appcompat.app.AlertDialog;
 
 public class PacientesActivity extends AppCompatActivity {
 
@@ -146,7 +147,16 @@ public class PacientesActivity extends AppCompatActivity {
                         String telefono = documento.getString("telefono");
                         String correo = documento.getString("correo");
 
-                        crearTarjetaPaciente(nombre, dni, telefono, correo);
+                        // Obtenemos el ID del paciente en Firestore.
+                        String pacienteId = documento.getId();
+
+                        crearTarjetaPaciente(
+                                pacienteId,
+                                nombre,
+                                dni,
+                                telefono,
+                                correo
+                        );
                     }
 
                 })
@@ -161,6 +171,7 @@ public class PacientesActivity extends AppCompatActivity {
 
 
     private void crearTarjetaPaciente(
+            String pacienteId,
             String nombre,
             String dni,
             String telefono,
@@ -205,6 +216,89 @@ public class PacientesActivity extends AppCompatActivity {
             agregarDatoPaciente(tarjeta, "Correo: " + correo);
         }
 
+
+        // Creamos el botón Editar paciente.
+        Button btnEditar = new Button(this);
+        btnEditar.setText(R.string.paciente_editar);
+        btnEditar.setTextColor(getColor(R.color.white));
+        btnEditar.setBackgroundTintList(
+                getColorStateList(R.color.tempus_primary)
+        );
+
+        // Agregamos un espacio arriba del botón.
+        LinearLayout.LayoutParams parametrosBoton =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
+        parametrosBoton.topMargin = dp(16);
+
+        // Agregamos el botón a la tarjeta.
+        tarjeta.addView(btnEditar, parametrosBoton);
+
+        // Acción al presionar Editar paciente.
+        btnEditar.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    PacientesActivity.this,
+                    AgregarPacienteActivity.class
+            );
+
+            intent.putExtra("modoEdicion", true);
+            intent.putExtra("pacienteId", pacienteId);
+            intent.putExtra("nombre", nombre);
+            intent.putExtra("dni", dni);
+            intent.putExtra("telefono", telefono);
+            intent.putExtra("correo", correo);
+
+            startActivity(intent);
+        });
+
+
+        // Creamos el botón Eliminar paciente.
+        Button btnEliminar = new Button(this);
+        btnEliminar.setText(R.string.paciente_eliminar);
+        btnEliminar.setTextColor(getColor(R.color.tempus_warning));
+        btnEliminar.setBackgroundTintList(
+                getColorStateList(R.color.tempus_warning_background)
+        );
+
+        LinearLayout.LayoutParams parametrosEliminar =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
+        parametrosEliminar.topMargin = dp(8);
+
+        tarjeta.addView(btnEliminar, parametrosEliminar);
+
+        // Pedimos confirmación antes de eliminar.
+        btnEliminar.setOnClickListener(v -> {
+
+            new AlertDialog.Builder(PacientesActivity.this)
+                    .setTitle(R.string.paciente_eliminar_titulo)
+                    .setMessage(
+                            getString(R.string.paciente_eliminar_mensaje)
+                                    + "\n\n" + nombre
+                    )
+                    .setNegativeButton(
+                            R.string.paciente_eliminar_cancelar,
+                            (dialog, which) -> dialog.dismiss()
+                    )
+                    .setPositiveButton(
+                            R.string.paciente_eliminar_confirmar,
+                            (dialog, which) -> eliminarPaciente(pacienteId)
+                    )
+                    .show();
+        });
+
+
+
+
+
+
         // Espacio entre tarjetas.
         LinearLayout.LayoutParams parametros =
                 new LinearLayout.LayoutParams(
@@ -216,6 +310,53 @@ public class PacientesActivity extends AppCompatActivity {
 
         contenedorPacientes.addView(tarjeta, parametros);
     }
+
+
+
+    private void eliminarPaciente(String pacienteId) {
+
+        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+            Toast.makeText(
+                    this,
+                    "La sesión finalizó. Iniciá sesión nuevamente.",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        db.collection("usuarios")
+                .document(uid)
+                .collection("pacientes")
+                .document(pacienteId)
+                .delete()
+                .addOnSuccessListener(unused -> {
+
+                    Toast.makeText(
+                            this,
+                            R.string.paciente_eliminado,
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                    // Actualizamos la lista de pacientes.
+                    cargarPacientes();
+                })
+                .addOnFailureListener(e -> {
+
+                    Toast.makeText(
+                            this,
+                            "Error al eliminar: " + e.getMessage(),
+                            Toast.LENGTH_LONG
+                    ).show();
+                });
+    }
+
+
+
+
+
+
 
     private void agregarDatoPaciente(
             LinearLayout tarjeta,
@@ -241,9 +382,6 @@ public class PacientesActivity extends AppCompatActivity {
     private int dp(int valor) {
         return (int) (valor * getResources().getDisplayMetrics().density + 0.5f);
     }
-
-
-
 
 
 

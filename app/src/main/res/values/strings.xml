@@ -144,4 +144,17 @@
     <string name="pacientes_agregar">+ AGREGAR PACIENTE</string>
     <string name="pacientes_vacio">Todavía no tenés pacientes registrados. Presioná Agregar paciente para comenzar.</string>
 
+
+    <string name="paciente_editar">EDITAR PACIENTE</string>
+    <string name="paciente_actualizar">GUARDAR CAMBIOS</string>
+    <string name="paciente_editar_titulo">Editar paciente</string>
+
+
+    <string name="paciente_eliminar">ELIMINAR PACIENTE</string>
+    <string name="paciente_eliminar_titulo">¿Eliminar paciente?</string>
+    <string name="paciente_eliminar_mensaje">¿Estás seguro de que querés eliminar a este paciente? Esta acción no se puede deshacer.</string>
+    <string name="paciente_eliminar_confirmar">ELIMINAR</string>
+    <string name="paciente_eliminar_cancelar">CANCELAR</string>
+    <string name="paciente_eliminado">Paciente eliminado correctamente</string>
+
 </resources>
