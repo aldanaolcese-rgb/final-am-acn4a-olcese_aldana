@@ -157,4 +157,20 @@
     <string name="paciente_eliminar_cancelar">CANCELAR</string>
     <string name="paciente_eliminado">Paciente eliminado correctamente</string>
 
+
+    <string name="turno_form_titulo">Agregar turno</string>
+    <string name="turno_form_descripcion">Completá los datos para registrar un nuevo turno.</string>
+    <string name="turno_paciente_label">Paciente *</string>
+    <string name="turno_paciente_hint">Seleccionar paciente</string>
+    <string name="turno_fecha_label">Fecha *</string>
+    <string name="turno_fecha_hint">Seleccionar fecha</string>
+    <string name="turno_hora_label">Hora *</string>
+    <string name="turno_hora_hint">Seleccionar hora</string>
+    <string name="turno_modalidad_label">Modalidad *</string>
+    <string name="turno_modalidad_presencial">Presencial</string>
+    <string name="turno_modalidad_virtual">Virtual</string>
+    <string name="turno_guardar">GUARDAR TURNO</string>
+    <string name="turno_cancelar">Cancelar</string>
+    <string name="turno_campos_obligatorios">* Campos obligatorios</string>
+
 </resources>

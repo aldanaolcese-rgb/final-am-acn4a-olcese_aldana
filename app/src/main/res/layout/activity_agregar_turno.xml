@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tempus_background">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/turno_form_titulo"
+                android:textColor="@color/tempus_text_primary"
+                android:textSize="@dimen/text_size_greeting"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_medium"
+                android:text="@string/turno_form_descripcion"
+                android:textColor="@color/tempus_text_secondary"
+                android:textSize="@dimen/text_size_normal"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/profile_header_padding">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/turno_paciente_label"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textStyle="bold"/>
+
+                <Spinner
+                    android:id="@+id/spinnerPacientes"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="@dimen/spacing_small"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xlarge"
+                    android:text="@string/turno_fecha_label"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textStyle="bold"/>
+
+                <Button
+                    android:id="@+id/btnSeleccionarFecha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:backgroundTint="@color/tempus_summary_background"
+                    android:text="@string/turno_fecha_hint"
+                    android:textColor="@color/tempus_text_primary"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xlarge"
+                    android:text="@string/turno_hora_label"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textStyle="bold"/>
+
+                <Button
+                    android:id="@+id/btnSeleccionarHora"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:backgroundTint="@color/tempus_summary_background"
+                    android:text="@string/turno_hora_hint"
+                    android:textColor="@color/tempus_text_primary"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xlarge"
+                    android:text="@string/turno_modalidad_label"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textStyle="bold"/>
+
+                <RadioGroup
+                    android:id="@+id/grupoModalidad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/radioPresencial"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/tempus_primary"
+                        android:checked="true"
+                        android:text="@string/turno_modalidad_presencial"
+                        android:textColor="@color/tempus_text_primary"/>
+
+                    <RadioButton
+                        android:id="@+id/radioVirtual"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/tempus_primary"
+                        android:text="@string/turno_modalidad_virtual"
+                        android:textColor="@color/tempus_text_primary"/>
+
+                </RadioGroup>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xlarge"
+                    android:text="@string/turno_campos_obligatorios"
+                    android:textColor="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_small"/>
+
+                <Button
+                    android:id="@+id/btnGuardarTurno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xlarge"
+                    android:backgroundTint="@color/tempus_primary"
+                    android:text="@string/turno_guardar"
+                    android:textColor="@color/white"/>
+
+                <Button
+                    android:id="@+id/btnCancelarTurno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:backgroundTint="@color/tempus_summary_background"
+                    android:text="@string/turno_cancelar"
+                    android:textColor="@color/tempus_text_primary"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
