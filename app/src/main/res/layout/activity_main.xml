@@ -57,7 +57,8 @@
                     android:layout_marginStart="@dimen/spacing_xlarge"
                     android:text="@string/nombre_usuario"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/text_size_greeting" />
+                    android:fontFamily="sans-serif-medium"
+                    android:textSize="@dimen/profile_name_text_size"  />
 
             </LinearLayout>
 

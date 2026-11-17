@@ -27,11 +27,12 @@
     <dimen name="text_size_greeting">22sp</dimen>
     <dimen name="text_size_summary">24sp</dimen>
     <dimen name="text_size_logo">30sp</dimen>
+    <dimen name="profile_name_text_size">18sp</dimen>
 
     <!-- Perfil -->
     <dimen name="profile_header_padding">16dp</dimen>
     <dimen name="profile_image_size">60dp</dimen>
-    <dimen name="profile_header_height">96dp</dimen>
+    <dimen name="profile_header_height">80dp</dimen>
 
     <!-- Tarjetas de resumen -->
     <dimen name="card_radius">20dp</dimen>
@@ -64,5 +65,7 @@
     <dimen name="paciente_icono_boton">48dp</dimen>
     <dimen name="paciente_iconos_separacion">4dp</dimen>
     <dimen name="paciente_tarjeta_separacion">12dp</dimen>
+
+    <dimen name="login_logo_height">160dp</dimen>
 
 </resources>

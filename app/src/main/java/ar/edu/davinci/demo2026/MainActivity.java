@@ -21,6 +21,11 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import android.net.Uri;
+import android.widget.ImageView;
+import com.bumptech.glide.Glide;
+
 
 
 public class MainActivity extends AppCompatActivity {
@@ -33,6 +38,40 @@ public class MainActivity extends AppCompatActivity {
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+
+        // Obtenemos el usuario que inició sesión.
+        FirebaseUser usuarioActual =
+                FirebaseAuth.getInstance().getCurrentUser();
+
+        if (usuarioActual != null) {
+
+            // Mostramos el nombre del usuario que inició sesión.
+            TextView txtNombreUsuario = findViewById(R.id.txtNombreUsuario);
+
+            String nombreUsuario = usuarioActual.getDisplayName();
+
+            if (nombreUsuario != null && !nombreUsuario.trim().isEmpty()) {
+                txtNombreUsuario.setText(nombreUsuario);
+            } else {
+                txtNombreUsuario.setText(usuarioActual.getEmail());
+            }
+
+            ImageView imgPerfil = findViewById(R.id.imgPerfil);
+
+            // Generamos un avatar único a partir del UID de Firebase.
+            String avatarUrl = "https://api.dicebear.com/9.x/personas/png?seed="
+                    + Uri.encode(usuarioActual.getUid());
+
+            // Glide descarga la imagen y la muestra en el perfil.
+            Glide.with(this)
+                    .load(avatarUrl)
+                    .placeholder(R.drawable.profile)
+                    .error(R.drawable.profile)
+                    .circleCrop()
+                    .into(imgPerfil);
+        }
+
 
         Button btnAgregarTurno = findViewById(R.id.btnAgregarTurno);
         LinearLayout contenedorTurnos = findViewById(R.id.contenedorTurnos);
