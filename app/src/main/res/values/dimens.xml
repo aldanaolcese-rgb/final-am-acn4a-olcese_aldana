@@ -42,4 +42,19 @@
     <dimen name="bottom_navigation_height">78dp</dimen>
     <dimen name="bottom_navigation_icon_size">24dp</dimen>
 
+    <!-- Tarjetas de turnos -->
+    <dimen name="turno_tarjeta_padding">14dp</dimen>
+    <dimen name="turno_tarjeta_margen_superior">8dp</dimen>
+    <dimen name="turno_hora_ancho">65dp</dimen>
+    <dimen name="turno_texto_principal">16sp</dimen>
+    <dimen name="turno_texto_secundario">14sp</dimen>
+
+    <!-- Botón confirmar -->
+    <dimen name="turno_boton_ancho">110dp</dimen>
+    <dimen name="turno_boton_alto">36dp</dimen>
+    <dimen name="turno_boton_radio">18dp</dimen>
+    <dimen name="turno_boton_texto">12sp</dimen>
+    <dimen name="turno_boton_margen_superior">8dp</dimen>
+    <dimen name="turno_boton_separacion">8dp</dimen>
+
 </resources>

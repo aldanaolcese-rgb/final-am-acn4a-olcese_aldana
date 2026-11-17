@@ -173,4 +173,25 @@
     <string name="turno_cancelar">Cancelar</string>
     <string name="turno_campos_obligatorios">* Campos obligatorios</string>
 
+    <string name="turno_confirmar">Confirmar</string>
+    <string name="turno_sin_nombre">Sin nombre</string>
+    <string name="turno_sin_fecha">Sin fecha</string>
+    <string name="turno_sin_hora">--:--</string>
+    <string name="turno_sin_modalidad">Sin modalidad</string>
+    <string name="turno_estado_pendiente">Pendiente</string>
+    <string name="turno_estado_confirmado">Confirmado</string>
+    <string name="turno_confirmado_exito">Turno confirmado correctamente</string>
+    <string name="turno_confirmado_error">Error al confirmar el turno</string>
+    <string name="turno_cargar_error">Error al cargar turnos: %1$s</string>
+    <string name="turno_detalle_formato">%1$s · %2$s</string>
+
+
+    <string name="turno_estado_cancelado">Cancelado</string>
+    <string name="turno_cancelar_titulo">Cancelar turno</string>
+    <string name="turno_cancelar_mensaje">¿Querés cancelar este turno?</string>
+    <string name="turno_cancelar_confirmacion">Sí, cancelar</string>
+    <string name="turno_volver">Volver</string>
+    <string name="turno_cancelado_exito">Turno cancelado correctamente</string>
+    <string name="turno_cancelado_error">Error al cancelar el turno</string>
+
 </resources>

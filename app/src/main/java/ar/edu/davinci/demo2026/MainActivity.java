@@ -115,8 +115,10 @@ public class MainActivity extends AppCompatActivity {
 
 
 
+
     private void cargarTurnos() {
 
+        // Verificamos que exista una sesión activa.
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
             return;
         }
@@ -127,16 +129,77 @@ public class MainActivity extends AppCompatActivity {
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 
-        LinearLayout contenedorTurnos = findViewById(R.id.contenedorTurnos);
+        LinearLayout contenedorTurnos =
+                findViewById(R.id.contenedorTurnos);
 
+        // Obtenemos los turnos guardados en Firebase.
         db.collection("usuarios")
                 .document(uid)
                 .collection("turnos")
                 .get()
                 .addOnSuccessListener(documentos -> {
 
+                    // Limpiamos las tarjetas anteriores.
                     contenedorTurnos.removeAllViews();
 
+                    // Obtenemos la fecha actual.
+                    java.text.SimpleDateFormat formatoFecha =
+                            new java.text.SimpleDateFormat(
+                                    "yyyy-MM-dd",
+                                    java.util.Locale.US
+                            );
+
+                    String fechaHoy =
+                            formatoFecha.format(new java.util.Date());
+
+                    // Contadores de hoy.
+                    int cantidadHoy = 0;
+                    int cantidadConfirmados = 0;
+                    int cantidadPendientes = 0;
+
+                    for (QueryDocumentSnapshot turno : documentos) {
+
+                        String fechaTurno = turno.getString("fecha");
+                        String estadoTurno = turno.getString("estado");
+
+                        if (fechaHoy.equals(fechaTurno)
+                                && !"Cancelado".equalsIgnoreCase(estadoTurno)) {
+
+                            cantidadHoy++;
+
+                            if ("Confirmado".equalsIgnoreCase(estadoTurno)) {
+                                cantidadConfirmados++;
+                            }
+
+                            if ("Pendiente".equalsIgnoreCase(estadoTurno)) {
+                                cantidadPendientes++;
+                            }
+                        }
+                    }
+
+                    // Actualizamos los contadores de Agenda.
+                    TextView txtCantidadTurnos =
+                            findViewById(R.id.txtCantidadTurnos);
+
+                    TextView txtConfirmados =
+                            findViewById(R.id.txtConfirmados);
+
+                    TextView txtPendientes =
+                            findViewById(R.id.txtPendientes);
+
+                    txtCantidadTurnos.setText(
+                            String.valueOf(cantidadHoy)
+                    );
+
+                    txtConfirmados.setText(
+                            String.valueOf(cantidadConfirmados)
+                    );
+
+                    txtPendientes.setText(
+                            String.valueOf(cantidadPendientes)
+                    );
+
+                    // Creamos las tarjetas de los turnos.
                     for (QueryDocumentSnapshot documento : documentos) {
 
                         String nombre = documento.getString("nombrePaciente");
@@ -145,31 +208,63 @@ public class MainActivity extends AppCompatActivity {
                         String modalidad = documento.getString("modalidad");
                         String estado = documento.getString("estado");
 
-
+                        // Contenedor principal de la tarjeta.
                         LinearLayout tarjeta = new LinearLayout(this);
+
                         tarjeta.setOrientation(LinearLayout.HORIZONTAL);
-                        tarjeta.setGravity(android.view.Gravity.CENTER_VERTICAL);
+                        tarjeta.setGravity(
+                                android.view.Gravity.CENTER_VERTICAL
+                        );
+
                         tarjeta.setBackgroundResource(R.drawable.bg_card);
 
-                        int padding = (int) (14 * getResources().getDisplayMetrics().density);
-                        tarjeta.setPadding(padding, padding, padding, padding);
+                        int padding = getResources().getDimensionPixelSize(
+                                R.dimen.turno_tarjeta_padding
+                        );
 
-// Hora del turno
+                        tarjeta.setPadding(
+                                padding,
+                                padding,
+                                padding,
+                                padding
+                        );
+
+                        // Hora del turno.
                         TextView txtHora = new TextView(this);
-                        txtHora.setText(hora != null ? hora : "--:--");
-                        txtHora.setTextSize(16);
-                        txtHora.setTypeface(null, android.graphics.Typeface.BOLD);
-                        txtHora.setTextColor(getColor(R.color.tempus_primary));
+
+                        txtHora.setText(
+                                hora != null
+                                        ? hora
+                                        : getString(R.string.turno_sin_hora)
+                        );
+
+                        txtHora.setTextSize(
+                                android.util.TypedValue.COMPLEX_UNIT_PX,
+                                getResources().getDimension(
+                                        R.dimen.turno_texto_principal
+                                )
+                        );
+
+                        txtHora.setTypeface(
+                                null,
+                                android.graphics.Typeface.BOLD
+                        );
+
+                        txtHora.setTextColor(
+                                getColor(R.color.tempus_primary)
+                        );
 
                         LinearLayout.LayoutParams parametrosHora =
                                 new LinearLayout.LayoutParams(
-                                        (int) (65 * getResources().getDisplayMetrics().density),
+                                        getResources().getDimensionPixelSize(
+                                                R.dimen.turno_hora_ancho
+                                        ),
                                         LinearLayout.LayoutParams.WRAP_CONTENT
                                 );
 
                         tarjeta.addView(txtHora, parametrosHora);
 
-// Contenedor de información
+                        // Contenedor de información.
                         LinearLayout informacion = new LinearLayout(this);
                         informacion.setOrientation(LinearLayout.VERTICAL);
 
@@ -180,47 +275,304 @@ public class MainActivity extends AppCompatActivity {
                                         1
                                 );
 
-// Nombre del paciente
+                        // Nombre del paciente.
                         TextView txtNombre = new TextView(this);
-                        txtNombre.setText(nombre != null ? nombre : "Sin nombre");
-                        txtNombre.setTextSize(16);
-                        txtNombre.setTypeface(null, android.graphics.Typeface.BOLD);
-                        txtNombre.setTextColor(getColor(R.color.tempus_text_primary));
+
+                        txtNombre.setText(
+                                nombre != null
+                                        ? nombre
+                                        : getString(R.string.turno_sin_nombre)
+                        );
+
+                        txtNombre.setTextSize(
+                                android.util.TypedValue.COMPLEX_UNIT_PX,
+                                getResources().getDimension(
+                                        R.dimen.turno_texto_principal
+                                )
+                        );
+
+                        txtNombre.setTypeface(
+                                null,
+                                android.graphics.Typeface.BOLD
+                        );
+
+                        txtNombre.setTextColor(
+                                getColor(R.color.tempus_text_primary)
+                        );
+
                         informacion.addView(txtNombre);
 
-// Fecha y modalidad
+                        // Fecha y modalidad.
                         TextView txtDetalle = new TextView(this);
 
-                        String fechaVisible = fecha != null ? fecha : "Sin fecha";
+                        String fechaVisible = fecha != null
+                                ? fecha
+                                : getString(R.string.turno_sin_fecha);
 
-                        if (fecha != null && fecha.matches("\\d{4}-\\d{2}-\\d{2}")) {
+                        if (fecha != null &&
+                                fecha.matches("\\d{4}-\\d{2}-\\d{2}")) {
+
                             String[] partes = fecha.split("-");
-                            fechaVisible = partes[2] + "/" + partes[1] + "/" + partes[0];
+
+                            fechaVisible = partes[2]
+                                    + "/" + partes[1]
+                                    + "/" + partes[0];
                         }
 
-                        txtDetalle.setText(fechaVisible + " · "
-                                + (modalidad != null ? modalidad : "Sin modalidad"));
+                        String modalidadVisible = modalidad != null
+                                ? modalidad
+                                : getString(R.string.turno_sin_modalidad);
 
-                        txtDetalle.setTextSize(14);
-                        txtDetalle.setTextColor(getColor(R.color.tempus_text_secondary));
+                        txtDetalle.setText(
+                                getString(
+                                        R.string.turno_detalle_formato,
+                                        fechaVisible,
+                                        modalidadVisible
+                                )
+                        );
+
+                        txtDetalle.setTextSize(
+                                android.util.TypedValue.COMPLEX_UNIT_PX,
+                                getResources().getDimension(
+                                        R.dimen.turno_texto_secundario
+                                )
+                        );
+
+                        txtDetalle.setTextColor(
+                                getColor(R.color.tempus_text_secondary)
+                        );
+
                         informacion.addView(txtDetalle);
 
-// Estado del turno
+                        // Estado del turno.
                         TextView txtEstado = new TextView(this);
-                        txtEstado.setText(estado != null ? estado : "Pendiente");
-                        txtEstado.setTextSize(14);
+
+                        txtEstado.setText(
+                                estado != null
+                                        ? estado
+                                        : getString(R.string.turno_estado_pendiente)
+                        );
+
+                        txtEstado.setTextSize(
+                                android.util.TypedValue.COMPLEX_UNIT_PX,
+                                getResources().getDimension(
+                                        R.dimen.turno_texto_secundario
+                                )
+                        );
 
                         if ("Confirmado".equalsIgnoreCase(estado)) {
-                            txtEstado.setTextColor(getColor(R.color.tempus_success));
+
+                            txtEstado.setTextColor(
+                                    getColor(R.color.tempus_success)
+                            );
+
                         } else {
-                            txtEstado.setTextColor(getColor(R.color.tempus_warning));
+
+                            txtEstado.setTextColor(
+                                    getColor(R.color.tempus_warning)
+                            );
                         }
 
                         informacion.addView(txtEstado);
+                        // Contenedor horizontal para los botones del turno.
+                        LinearLayout contenedorBotones = new LinearLayout(this);
+                        contenedorBotones.setOrientation(LinearLayout.HORIZONTAL);
+                        contenedorBotones.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
+                        // Botón Confirmar: solo para turnos pendientes.
+                        if ("Pendiente".equalsIgnoreCase(estado)) {
+
+                            Button btnConfirmar = new Button(this);
+
+                            btnConfirmar.setText(
+                                    R.string.turno_confirmar
+                            );
+
+                            btnConfirmar.setTextSize(
+                                    android.util.TypedValue.COMPLEX_UNIT_PX,
+                                    getResources().getDimension(
+                                            R.dimen.turno_boton_texto
+                                    )
+                            );
+
+                            btnConfirmar.setAllCaps(false);
+
+                            btnConfirmar.setTextColor(
+                                    getColor(R.color.white)
+                            );
+
+                            // Utilizamos el fondo del tema de Android.
+                            // Solo cambiamos su color, conservando
+                            // la forma redondeada que define el tema.
+                            btnConfirmar.setBackgroundTintList(
+                                    android.content.res.ColorStateList.valueOf(
+                                            getColor(R.color.tempus_primary)
+                                    )
+                            );
+
+                            // Tamaño compacto.
+                            LinearLayout.LayoutParams parametrosBoton =
+                                    new LinearLayout.LayoutParams(
+                                            getResources().getDimensionPixelSize(
+                                                    R.dimen.turno_boton_ancho
+                                            ),
+                                            getResources().getDimensionPixelSize(
+                                                    R.dimen.turno_boton_alto
+                                            )
+                                    );
+
+                            parametrosBoton.topMargin =
+                                    getResources().getDimensionPixelSize(
+                                            R.dimen.turno_boton_margen_superior
+                                    );
+
+                            btnConfirmar.setLayoutParams(parametrosBoton);
+
+                            btnConfirmar.setPadding(0, 0, 0, 0);
+                            btnConfirmar.setMinHeight(0);
+                            btnConfirmar.setMinimumHeight(0);
+                            btnConfirmar.setMinWidth(0);
+                            btnConfirmar.setMinimumWidth(0);
+
+                            // Confirmamos el turno en Firebase.
+                            btnConfirmar.setOnClickListener(v -> {
+
+                                btnConfirmar.setEnabled(false);
+
+                                documento.getReference()
+                                        .update("estado", "Confirmado")
+                                        .addOnSuccessListener(aVoid -> {
+
+                                            Toast.makeText(
+                                                    this,
+                                                    R.string.turno_confirmado_exito,
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+
+                                            cargarTurnos();
+                                        })
+                                        .addOnFailureListener(e -> {
+
+                                            btnConfirmar.setEnabled(true);
+
+                                            Toast.makeText(
+                                                    this,
+                                                    R.string.turno_confirmado_error,
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+                                        });
+                            });
+
+                            contenedorBotones.addView(btnConfirmar);
+                        }
+
+
+
+                        // Botón Cancelar para turnos pendientes o confirmados.
+                        if ("Pendiente".equalsIgnoreCase(estado)
+                                || "Confirmado".equalsIgnoreCase(estado)) {
+
+                            Button btnCancelar = new Button(this);
+
+                            btnCancelar.setText(R.string.turno_cancelar);
+
+                            btnCancelar.setTextSize(
+                                    android.util.TypedValue.COMPLEX_UNIT_PX,
+                                    getResources().getDimension(
+                                            R.dimen.turno_boton_texto
+                                    )
+                            );
+
+                            btnCancelar.setAllCaps(false);
+
+                            btnCancelar.setTextColor(
+                                    getColor(R.color.white)
+                            );
+
+                            btnCancelar.setBackgroundTintList(
+                                    android.content.res.ColorStateList.valueOf(
+                                            getColor(R.color.tempus_warning)
+                                    )
+                            );
+
+                            LinearLayout.LayoutParams parametrosCancelar =
+                                    new LinearLayout.LayoutParams(
+                                            getResources().getDimensionPixelSize(
+                                                    R.dimen.turno_boton_ancho
+                                            ),
+                                            getResources().getDimensionPixelSize(
+                                                    R.dimen.turno_boton_alto
+                                            )
+                                    );
+
+                            parametrosCancelar.topMargin =
+                                    getResources().getDimensionPixelSize(
+                                            R.dimen.turno_boton_margen_superior
+                                    );
+                            parametrosCancelar.leftMargin =
+                                    getResources().getDimensionPixelSize(
+                                            R.dimen.turno_boton_separacion
+                                    );
+
+
+
+                            btnCancelar.setLayoutParams(parametrosCancelar);
+                            btnCancelar.setPadding(0, 0, 0, 0);
+                            btnCancelar.setMinHeight(0);
+                            btnCancelar.setMinimumHeight(0);
+                            btnCancelar.setMinWidth(0);
+                            btnCancelar.setMinimumWidth(0);
+
+                            // Pedimos confirmación antes de cancelar.
+                            btnCancelar.setOnClickListener(v -> {
+
+                                new android.app.AlertDialog.Builder(this)
+                                    .setTitle(R.string.turno_cancelar_titulo)
+                                    .setMessage(R.string.turno_cancelar_mensaje)
+                                    .setNegativeButton(
+                                            R.string.turno_volver,
+                                            (dialog, which) -> dialog.dismiss()
+                                    )
+                                    .setPositiveButton(
+                                    R.string.turno_cancelar_confirmacion,
+                                    (dialog, which) -> {
+
+                                        btnCancelar.setEnabled(false);
+
+                                        documento.getReference()
+                                                .update("estado", "Cancelado")
+                                                .addOnSuccessListener(aVoid -> {
+
+                                                Toast.makeText(
+                                                        this,
+                                                        R.string.turno_cancelado_exito,
+                                                        Toast.LENGTH_SHORT
+                                                ).show();
+
+                                                cargarTurnos();
+                                            })
+                                            .addOnFailureListener(e -> {
+
+                                                btnCancelar.setEnabled(true);
+
+                                                Toast.makeText(
+                                                        this,
+                                                        R.string.turno_cancelado_error,
+                                                        Toast.LENGTH_SHORT
+                                                ).show();
+                                            });
+                                }
+                        )
+                        .show();
+                            });
+
+                            contenedorBotones.addView(btnCancelar);
+                        }
+
+                        informacion.addView(contenedorBotones);
                         tarjeta.addView(informacion, parametrosInfo);
 
-                            // Espacio entre tarjetas
+                        // Espacio entre tarjetas.
                         LinearLayout.LayoutParams parametrosTarjeta =
                                 new LinearLayout.LayoutParams(
                                         LinearLayout.LayoutParams.MATCH_PARENT,
@@ -228,10 +580,14 @@ public class MainActivity extends AppCompatActivity {
                                 );
 
                         parametrosTarjeta.topMargin =
-                                (int) (8 * getResources().getDisplayMetrics().density);
+                                getResources().getDimensionPixelSize(
+                                        R.dimen.turno_tarjeta_margen_superior
+                                );
 
-                        contenedorTurnos.addView(tarjeta, parametrosTarjeta);
-
+                        contenedorTurnos.addView(
+                                tarjeta,
+                                parametrosTarjeta
+                        );
                     }
 
                 })
@@ -239,11 +595,15 @@ public class MainActivity extends AppCompatActivity {
 
                     Toast.makeText(
                             this,
-                            "Error al cargar turnos: " + e.getMessage(),
+                            getString(
+                                    R.string.turno_cargar_error,
+                                    e.getMessage()
+                            ),
                             Toast.LENGTH_LONG
                     ).show();
                 });
     }
+
 
 
 
