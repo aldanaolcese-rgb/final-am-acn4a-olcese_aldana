@@ -347,6 +347,19 @@ El usuario que ejecute la aplicación puede registrarse y administrar sus propio
 
 ---
 
+## 🔑 Usuario de demostración
+
+Para facilitar la evaluación del proyecto, se creó una cuenta de prueba con pacientes y turnos ficticios previamente registrados.
+
+**Credenciales de acceso:**
+
+- **Correo electrónico:** [aldana@gmail.com]
+- **Contraseña:** [123456]
+
+Con esta cuenta se pueden probar las funcionalidades de la aplicación, incluyendo la gestión de pacientes, la creación y modificación de estados de turnos y la visualización de estadísticas.
+
+También es posible registrar una cuenta nueva desde la pantalla de inicio de sesión.
+
 ## 🧪 Pruebas funcionales
 
 Durante el desarrollo se contemplaron los siguientes escenarios:
@@ -365,6 +378,8 @@ Durante el desarrollo se contemplaron los siguientes escenarios:
 | Cancelar turno | Actualizar el estado a Cancelado |
 | Estadísticas | Calcular los resultados a partir de los turnos |
 | Separación de usuarios | Impedir el acceso a datos de otras cuentas |
+
+
 
 ## 📌 Consideraciones finales
 
