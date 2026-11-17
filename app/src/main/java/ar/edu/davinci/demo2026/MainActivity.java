@@ -199,8 +199,34 @@ public class MainActivity extends AppCompatActivity {
                             String.valueOf(cantidadPendientes)
                     );
 
-                    // Creamos las tarjetas de los turnos.
+                    // Creamos una lista para ordenar los turnos.
+                    java.util.List<QueryDocumentSnapshot> turnosOrdenados =
+                            new java.util.ArrayList<>();
+
                     for (QueryDocumentSnapshot documento : documentos) {
+                        turnosOrdenados.add(documento);
+                    }
+
+                        // Ordenamos primero por fecha y después por hora.
+                    turnosOrdenados.sort((turno1, turno2) -> {
+
+                        String fecha1 = turno1.getString("fecha");
+                        String fecha2 = turno2.getString("fecha");
+
+                        String hora1 = turno1.getString("hora");
+                        String hora2 = turno2.getString("hora");
+
+                        String fechaHora1 = (fecha1 != null ? fecha1 : "")
+                                + " " + (hora1 != null ? hora1 : "");
+
+                        String fechaHora2 = (fecha2 != null ? fecha2 : "")
+                                + " " + (hora2 != null ? hora2 : "");
+
+                        return fechaHora1.compareTo(fechaHora2);
+                    });
+
+                    // Creamos las tarjetas de los turnos.
+                    for (QueryDocumentSnapshot documento : turnosOrdenados) {
 
                         String nombre = documento.getString("nombrePaciente");
                         String fecha = documento.getString("fecha");
