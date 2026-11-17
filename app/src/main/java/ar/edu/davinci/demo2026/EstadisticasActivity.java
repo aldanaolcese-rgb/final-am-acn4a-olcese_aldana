@@ -6,6 +6,9 @@ import android.os.Bundle;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import com.google.firebase.auth.FirebaseAuth;
+import android.widget.TextView;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -82,6 +85,7 @@ public class EstadisticasActivity extends AppCompatActivity {
     }
 
 
+
     @Override
     protected void onStart() {
         super.onStart();
@@ -100,6 +104,127 @@ public class EstadisticasActivity extends AppCompatActivity {
 
             startActivity(intent);
             finish();
+            return;
         }
+
+        // Cargamos los datos de Firebase.
+        cargarEstadisticas();
     }
+
+
+
+    private void cargarEstadisticas() {
+
+        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+            return;
+        }
+
+        String uid = FirebaseAuth.getInstance()
+                .getCurrentUser()
+                .getUid();
+
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        // Contadores de la pantalla.
+        TextView txtTotal =
+                findViewById(R.id.txtEstadisticasTotal);
+
+        TextView txtConfirmados =
+                findViewById(R.id.txtEstadisticasConfirmados);
+
+        TextView txtPendientes =
+                findViewById(R.id.txtEstadisticasPendientes);
+
+        TextView txtCancelados =
+                findViewById(R.id.txtEstadisticasCancelados);
+
+        TextView txtPorcentaje =
+                findViewById(R.id.txtPorcentajeConfirmacion);
+
+        android.widget.ProgressBar progresoConfirmacion =
+                findViewById(R.id.progresoConfirmacion);
+
+        // Contadores de modalidades.
+        TextView txtPresenciales =
+                findViewById(R.id.txtEstadisticasPresenciales);
+
+        TextView txtVirtuales =
+                findViewById(R.id.txtEstadisticasVirtuales);
+
+        // Obtenemos los turnos del usuario desde Firebase.
+        db.collection("usuarios")
+                .document(uid)
+                .collection("turnos")
+                .get()
+                .addOnSuccessListener(documentos -> {
+
+                    int total = 0;
+                    int confirmados = 0;
+                    int pendientes = 0;
+                    int cancelados = 0;
+                    int presenciales = 0;
+                    int virtuales = 0;
+
+                    for (QueryDocumentSnapshot documento : documentos) {
+
+                        total++;
+
+                        String estado = documento.getString("estado");
+
+                        // Obtenemos la modalidad del turno.
+                        String modalidad = documento.getString("modalidad");
+
+                        if ("Presencial".equalsIgnoreCase(modalidad)) {
+                            presenciales++;
+
+                        } else if ("Virtual".equalsIgnoreCase(modalidad)) {
+                            virtuales++;
+                        }
+
+                        if ("Confirmado".equalsIgnoreCase(estado)) {
+                            confirmados++;
+
+                        } else if ("Pendiente".equalsIgnoreCase(estado)) {
+                            pendientes++;
+
+                        } else if ("Cancelado".equalsIgnoreCase(estado)) {
+                            cancelados++;
+                        }
+                    }
+
+                    // Actualizamos los valores de la pantalla.
+                    txtTotal.setText(String.valueOf(total));
+                    txtConfirmados.setText(String.valueOf(confirmados));
+                    txtPendientes.setText(String.valueOf(pendientes));
+                    txtCancelados.setText(String.valueOf(cancelados));
+                    // Mostramos las modalidades.
+                    txtPresenciales.setText(String.valueOf(presenciales));
+                    txtVirtuales.setText(String.valueOf(virtuales));
+
+                    // Calculamos el porcentaje de turnos confirmados.
+                    int porcentaje = 0;
+
+                    if (total > 0) {
+                        porcentaje = Math.round((confirmados * 100f) / total);
+                    }
+
+                    txtPorcentaje.setText(
+                            getString(R.string.estadisticas_formato_porcentaje, porcentaje)
+                    );
+
+                    progresoConfirmacion.setProgress(porcentaje);
+
+                })
+                .addOnFailureListener(e -> {
+
+                    Toast.makeText(
+                            this,
+                            R.string.estadisticas_error_carga,
+                            Toast.LENGTH_SHORT
+                    ).show();
+                });
+    }
+
+
+
 }

@@ -193,5 +193,7 @@
     <string name="turno_volver">Volver</string>
     <string name="turno_cancelado_exito">Turno cancelado correctamente</string>
     <string name="turno_cancelado_error">Error al cancelar el turno</string>
+    <string name="estadisticas_error_carga">Error al cargar las estadísticas</string>
+    <string name="estadisticas_formato_porcentaje">%1$d%%</string>
 
 </resources>
