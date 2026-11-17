@@ -47,6 +47,8 @@ public class AgregarTurnoActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
 
         cargarPacientes();
+
+
         Button btnCancelarTurno = findViewById(R.id.btnCancelarTurno);
 
         btnCancelarTurno.setOnClickListener(v -> {
@@ -186,6 +188,22 @@ public class AgregarTurnoActivity extends AppCompatActivity {
                     );
 
                     spinnerPacientes.setAdapter(adaptador);
+
+
+                    // Recuperamos el paciente enviado desde PacientesActivity.
+                    String pacienteIdRecibido =
+                            getIntent().getStringExtra("pacienteId");
+
+                    // Si recibimos un paciente, lo seleccionamos automáticamente.
+                    if (pacienteIdRecibido != null) {
+
+                        int posicion = idsPacientes.indexOf(pacienteIdRecibido);
+
+                        if (posicion > 0) {
+                            spinnerPacientes.setSelection(posicion);
+                        }
+                    }
+
 
                     if (idsPacientes.size() == 1) {
                         Toast.makeText(

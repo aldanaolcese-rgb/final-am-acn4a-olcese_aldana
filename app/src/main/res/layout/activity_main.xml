@@ -208,6 +208,44 @@
 
 
 
+            <LinearLayout
+                android:id="@+id/contenedorSinTurnosHoy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/imgSinTurnosHoy"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/agenda_imagen_vacia_alto"
+                    android:contentDescription="@string/agenda_imagen_vacia_descripcion"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/agenda_sin_turnos" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:gravity="center"
+                    android:text="@string/agenda_sin_turnos_hoy"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textSize="@dimen/text_size_section"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:gravity="center"
+                    android:text="@string/agenda_dia_libre"
+                    android:textColor="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_normal" />
+
+            </LinearLayout>
+
 
             <TextView
                 android:id="@+id/txtProximosTurnos"

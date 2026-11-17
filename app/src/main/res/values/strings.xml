@@ -196,4 +196,12 @@
     <string name="estadisticas_error_carga">Error al cargar las estadísticas</string>
     <string name="estadisticas_formato_porcentaje">%1$d%%</string>
 
+    <string name="agenda_sin_turnos_hoy">No tenés turnos para hoy</string>
+    <string name="agenda_dia_libre">¡Tu agenda está libre por hoy!</string>
+    <string name="agenda_imagen_vacia_descripcion">Ilustración de calendario sin turnos</string>
+
+    <string name="paciente_dni_formato">DNI: %1$s</string>
+    <string name="paciente_telefono_formato">Teléfono: %1$s</string>
+    <string name="paciente_correo_formato">Correo: %1$s</string>
+
 </resources>

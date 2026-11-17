@@ -22,6 +22,8 @@ import android.graphics.drawable.GradientDrawable;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import androidx.appcompat.app.AlertDialog;
+import android.widget.ImageButton;
+import android.view.Gravity;
 
 public class PacientesActivity extends AppCompatActivity {
 
@@ -170,6 +172,7 @@ public class PacientesActivity extends AppCompatActivity {
     }
 
 
+
     private void crearTarjetaPaciente(
             String pacienteId,
             String nombre,
@@ -181,63 +184,66 @@ public class PacientesActivity extends AppCompatActivity {
         LinearLayout tarjeta = new LinearLayout(this);
         tarjeta.setOrientation(LinearLayout.VERTICAL);
 
-        int padding = dp(16);
+        int padding = getResources().getDimensionPixelSize(
+                R.dimen.paciente_tarjeta_padding
+        );
+
         tarjeta.setPadding(padding, padding, padding, padding);
 
-        // Fondo blanco con esquinas redondeadas.
         GradientDrawable fondo = new GradientDrawable();
         fondo.setColor(getColor(R.color.tempus_surface));
-        fondo.setCornerRadius(dp(20));
+        fondo.setCornerRadius(
+                getResources().getDimension(R.dimen.paciente_tarjeta_radio)
+        );
         tarjeta.setBackground(fondo);
 
-        // Nombre del paciente.
+        // Encabezado: nombre e íconos de acciones.
+        LinearLayout encabezado = new LinearLayout(this);
+        encabezado.setOrientation(LinearLayout.HORIZONTAL);
+        encabezado.setGravity(Gravity.CENTER_VERTICAL);
+
         TextView txtNombre = new TextView(this);
         txtNombre.setText(nombre != null ? nombre : "");
         txtNombre.setTextColor(getColor(R.color.tempus_text_primary));
-        txtNombre.setTextSize(18);
+        txtNombre.setTextSize(
+                android.util.TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(R.dimen.paciente_nombre_texto)
+        );
         txtNombre.setTypeface(null, Typeface.BOLD);
 
-        tarjeta.addView(txtNombre);
-
-        // DNI.
-        agregarDatoPaciente(
-                tarjeta,
-                "DNI: " + (dni != null ? dni : "")
-        );
-
-        // Teléfono.
-        agregarDatoPaciente(
-                tarjeta,
-                "Teléfono: " + (telefono != null ? telefono : "")
-        );
-
-        // Correo, solamente si fue completado.
-        if (correo != null && !correo.isEmpty()) {
-            agregarDatoPaciente(tarjeta, "Correo: " + correo);
-        }
-
-
-        // Creamos el botón Editar paciente.
-        Button btnEditar = new Button(this);
-        btnEditar.setText(R.string.paciente_editar);
-        btnEditar.setTextColor(getColor(R.color.white));
-        btnEditar.setBackgroundTintList(
-                getColorStateList(R.color.tempus_primary)
-        );
-
-        // Agregamos un espacio arriba del botón.
-        LinearLayout.LayoutParams parametrosBoton =
+        LinearLayout.LayoutParams parametrosNombre =
                 new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
+                        0,
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        1
                 );
 
-        parametrosBoton.topMargin = dp(16);
+        encabezado.addView(txtNombre, parametrosNombre);
 
-        // Agregamos el botón a la tarjeta.
-        tarjeta.addView(btnEditar, parametrosBoton);
+        // Contenedor horizontal de íconos.
+        LinearLayout acciones = new LinearLayout(this);
+        acciones.setOrientation(LinearLayout.HORIZONTAL);
+        acciones.setGravity(Gravity.CENTER_VERTICAL);
 
-        // Acción al presionar Editar paciente.
+        int tamanioIcono = getResources().getDimensionPixelSize(
+                R.dimen.paciente_icono_boton
+        );
+
+        // Ícono Editar.
+        ImageButton btnEditar = new ImageButton(this);
+        btnEditar.setImageResource(R.drawable.ic_editar_paciente);
+        btnEditar.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        btnEditar.setContentDescription(getString(R.string.paciente_editar));
+        btnEditar.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+
+        LinearLayout.LayoutParams parametrosEditar =
+                new LinearLayout.LayoutParams(
+                        tamanioIcono,
+                        tamanioIcono
+                );
+
+        acciones.addView(btnEditar, parametrosEditar);
+
         btnEditar.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -255,26 +261,26 @@ public class PacientesActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-
-        // Creamos el botón Eliminar paciente.
-        Button btnEliminar = new Button(this);
-        btnEliminar.setText(R.string.paciente_eliminar);
-        btnEliminar.setTextColor(getColor(R.color.tempus_warning));
-        btnEliminar.setBackgroundTintList(
-                getColorStateList(R.color.tempus_warning_background)
-        );
+        // Ícono Eliminar.
+        ImageButton btnEliminar = new ImageButton(this);
+        btnEliminar.setImageResource(R.drawable.ic_eliminar_paciente);
+        btnEliminar.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        btnEliminar.setContentDescription(getString(R.string.paciente_eliminar));
+        btnEliminar.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
 
         LinearLayout.LayoutParams parametrosEliminar =
                 new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
+                        tamanioIcono,
+                        tamanioIcono
                 );
 
-        parametrosEliminar.topMargin = dp(8);
+        parametrosEliminar.leftMargin =
+                getResources().getDimensionPixelSize(
+                        R.dimen.paciente_iconos_separacion
+                );
 
-        tarjeta.addView(btnEliminar, parametrosEliminar);
+        acciones.addView(btnEliminar, parametrosEliminar);
 
-        // Pedimos confirmación antes de eliminar.
         btnEliminar.setOnClickListener(v -> {
 
             new AlertDialog.Builder(PacientesActivity.this)
@@ -294,22 +300,77 @@ public class PacientesActivity extends AppCompatActivity {
                     .show();
         });
 
+        encabezado.addView(acciones);
+        tarjeta.addView(encabezado);
 
+        // Datos del paciente.
+        agregarDatoPaciente(
+                tarjeta,
+                getString(R.string.paciente_dni_formato, dni != null ? dni : "")
+        );
 
+        agregarDatoPaciente(
+                tarjeta,
+                getString(
+                        R.string.paciente_telefono_formato,
+                        telefono != null ? telefono : ""
+                )
+        );
 
+        if (correo != null && !correo.isEmpty()) {
+            agregarDatoPaciente(
+                    tarjeta,
+                    getString(R.string.paciente_correo_formato, correo)
+            );
+        }
 
+        // Botón Agregar turno.
+        Button btnAgregarTurno = new Button(this);
+        btnAgregarTurno.setText(R.string.agregar_turno);
+        btnAgregarTurno.setTextColor(getColor(R.color.white));
+        btnAgregarTurno.setBackgroundTintList(
+                getColorStateList(R.color.tempus_primary)
+        );
 
-        // Espacio entre tarjetas.
-        LinearLayout.LayoutParams parametros =
+        LinearLayout.LayoutParams parametrosAgregarTurno =
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
                 );
 
-        parametros.bottomMargin = dp(12);
+        parametrosAgregarTurno.topMargin =
+                getResources().getDimensionPixelSize(
+                        R.dimen.spacing_medium
+                );
 
-        contenedorPacientes.addView(tarjeta, parametros);
+        tarjeta.addView(btnAgregarTurno, parametrosAgregarTurno);
+
+        btnAgregarTurno.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    PacientesActivity.this,
+                    AgregarTurnoActivity.class
+            );
+
+            intent.putExtra("pacienteId", pacienteId);
+            startActivity(intent);
+        });
+
+        // Separación entre tarjetas.
+        LinearLayout.LayoutParams parametrosTarjeta =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
+        parametrosTarjeta.bottomMargin =
+                getResources().getDimensionPixelSize(
+                        R.dimen.paciente_tarjeta_separacion
+                );
+
+        contenedorPacientes.addView(tarjeta, parametrosTarjeta);
     }
+
 
 
 

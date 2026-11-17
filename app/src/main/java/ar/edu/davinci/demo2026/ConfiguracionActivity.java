@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.widget.TextView;
 
 public class ConfiguracionActivity extends AppCompatActivity {
 
@@ -26,6 +27,22 @@ public class ConfiguracionActivity extends AppCompatActivity {
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_configuracion);
+
+
+        // Mostramos el correo del usuario que inició sesión.
+        TextView txtCorreoUsuario = findViewById(R.id.txtCorreoUsuario);
+
+        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+
+            String correo = FirebaseAuth.getInstance()
+                    .getCurrentUser()
+                    .getEmail();
+
+            if (correo != null) {
+                txtCorreoUsuario.setText(correo);
+            }
+        }
+
 
 
 

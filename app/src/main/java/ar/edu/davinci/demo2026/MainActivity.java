@@ -199,6 +199,17 @@ public class MainActivity extends AppCompatActivity {
                             String.valueOf(cantidadPendientes)
                     );
 
+
+                    LinearLayout contenedorSinTurnosHoy =
+                            findViewById(R.id.contenedorSinTurnosHoy);
+
+                    if (cantidadHoy == 0) {
+                        contenedorSinTurnosHoy.setVisibility(View.VISIBLE);
+                    } else {
+                        contenedorSinTurnosHoy.setVisibility(View.GONE);
+                    }
+
+
                     // Creamos una lista para ordenar los turnos.
                     java.util.List<QueryDocumentSnapshot> turnosOrdenados =
                             new java.util.ArrayList<>();
