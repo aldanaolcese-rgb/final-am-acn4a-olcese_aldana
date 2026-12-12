@@ -39,6 +39,8 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
+        actualizarFechaActual();
+
 
         // Obtenemos el usuario que inició sesión.
         FirebaseUser usuarioActual =
@@ -154,7 +156,25 @@ public class MainActivity extends AppCompatActivity {
 
 
 
+    private void actualizarFechaActual() {
 
+        TextView txtFecha = findViewById(R.id.txtFecha);
+
+        java.text.SimpleDateFormat formatoFecha =
+                new java.text.SimpleDateFormat(
+                        "EEEE, d 'de' MMMM",
+                        new java.util.Locale("es", "AR")
+                );
+
+        String fechaActual =
+                formatoFecha.format(new java.util.Date());
+
+        fechaActual = fechaActual.substring(0, 1)
+                .toUpperCase(new java.util.Locale("es", "AR"))
+                + fechaActual.substring(1);
+
+        txtFecha.setText(fechaActual);
+    }
     private void cargarTurnos() {
 
         // Verificamos que exista una sesión activa.
@@ -710,6 +730,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // Cargamos los turnos guardados en Firebase.
+        actualizarFechaActual();
         cargarTurnos();
     }
 
