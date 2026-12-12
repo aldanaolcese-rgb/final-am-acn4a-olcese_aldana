@@ -32,6 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.text.Normalizer;
+import com.google.android.material.button.MaterialButton;
 
 public class PacientesActivity extends AppCompatActivity {
 
@@ -424,12 +425,40 @@ public class PacientesActivity extends AppCompatActivity {
         }
 
         // Botón Agregar turno.
-        Button btnAgregarTurno = new Button(this);
+        MaterialButton btnAgregarTurno = new MaterialButton(this);
+
+        btnAgregarTurno.setCornerRadius(
+                getResources().getDimensionPixelSize(
+                        R.dimen.paciente_boton_radio
+                )
+        );
         btnAgregarTurno.setText(R.string.agregar_turno);
         btnAgregarTurno.setTextColor(getColor(R.color.white));
         btnAgregarTurno.setBackgroundTintList(
                 getColorStateList(R.color.tempus_primary)
         );
+
+        // Tamaño del texto.
+        btnAgregarTurno.setTextSize(
+                android.util.TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(
+                        R.dimen.paciente_boton_texto
+                )
+        );
+
+        btnAgregarTurno.setInsetTop(
+                getResources().getDimensionPixelSize(
+                        R.dimen.paciente_boton_inset
+                )
+        );
+
+        btnAgregarTurno.setInsetBottom(
+                getResources().getDimensionPixelSize(
+                        R.dimen.paciente_boton_inset
+                )
+        );
+
+// Dimensiones del botón.
 
         LinearLayout.LayoutParams parametrosAgregarTurno =
                 new LinearLayout.LayoutParams(
@@ -524,9 +553,19 @@ public class PacientesActivity extends AppCompatActivity {
     ) {
 
         TextView dato = new TextView(this);
+
         dato.setText(texto);
-        dato.setTextColor(getColor(R.color.tempus_text_secondary));
-        dato.setTextSize(14);
+
+        dato.setTextColor(
+                getColor(R.color.tempus_text_secondary)
+        );
+
+        dato.setTextSize(
+                android.util.TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(
+                        R.dimen.paciente_dato_texto
+                )
+        );
 
         LinearLayout.LayoutParams parametros =
                 new LinearLayout.LayoutParams(
@@ -534,7 +573,10 @@ public class PacientesActivity extends AppCompatActivity {
                         LinearLayout.LayoutParams.WRAP_CONTENT
                 );
 
-        parametros.topMargin = dp(8);
+        parametros.topMargin =
+                getResources().getDimensionPixelSize(
+                        R.dimen.paciente_dato_separacion
+                );
 
         tarjeta.addView(dato, parametros);
     }

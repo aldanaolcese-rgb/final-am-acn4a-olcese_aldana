@@ -44,27 +44,36 @@
     <dimen name="bottom_navigation_icon_size">24dp</dimen>
 
     <!-- Tarjetas de turnos -->
-    <dimen name="turno_tarjeta_padding">14dp</dimen>
-    <dimen name="turno_tarjeta_margen_superior">8dp</dimen>
-    <dimen name="turno_hora_ancho">65dp</dimen>
-    <dimen name="turno_texto_principal">16sp</dimen>
-    <dimen name="turno_texto_secundario">14sp</dimen>
+    <dimen name="turno_tarjeta_padding">10dp</dimen>
+    <dimen name="turno_tarjeta_margen_superior">6dp</dimen>
+    <dimen name="turno_hora_ancho">54dp</dimen>
+    <dimen name="turno_texto_principal">15sp</dimen>
+    <dimen name="turno_texto_secundario">13sp</dimen>
 
     <!-- Botón confirmar -->
     <dimen name="turno_boton_ancho">110dp</dimen>
     <dimen name="turno_boton_alto">36dp</dimen>
     <dimen name="turno_boton_radio">18dp</dimen>
     <dimen name="turno_boton_texto">12sp</dimen>
-    <dimen name="turno_boton_margen_superior">8dp</dimen>
+    <dimen name="turno_boton_margen_superior">4dp</dimen>
     <dimen name="turno_boton_separacion">8dp</dimen>
     <dimen name="agenda_imagen_vacia_alto">160dp</dimen>
 
-    <dimen name="paciente_tarjeta_padding">16dp</dimen>
-    <dimen name="paciente_tarjeta_radio">20dp</dimen>
-    <dimen name="paciente_nombre_texto">18sp</dimen>
+    <!-- Tarjetas de pacientes -->
+    <dimen name="paciente_tarjeta_padding">10dp</dimen>
+    <dimen name="paciente_tarjeta_radio">14dp</dimen>
+    <dimen name="paciente_nombre_texto">16sp</dimen>
     <dimen name="paciente_icono_boton">48dp</dimen>
-    <dimen name="paciente_iconos_separacion">4dp</dimen>
-    <dimen name="paciente_tarjeta_separacion">12dp</dimen>
+    <dimen name="paciente_iconos_separacion">2dp</dimen>
+    <dimen name="paciente_tarjeta_separacion">6dp</dimen>
+    <dimen name="paciente_dato_texto">12sp</dimen>
+    <dimen name="paciente_dato_separacion">0dp</dimen>
+    <dimen name="paciente_boton_alto">48dp</dimen>
+    <dimen name="paciente_boton_radio">18dp</dimen>
+    <dimen name="paciente_boton_texto">12sp</dimen>
+    <dimen name="paciente_boton_margen">4dp</dimen>
+    <dimen name="pacientes_separacion_secciones">12dp</dimen>
+    <dimen name="paciente_boton_inset">8dp</dimen>
 
     <dimen name="login_logo_height">160dp</dimen>
 
@@ -74,7 +83,7 @@
     <dimen name="agenda_filtro_separacion">4dp</dimen>
 
     <!-- Buscador de pacientes -->
-    <dimen name="pacientes_buscador_alto">52dp</dimen>
+    <dimen name="pacientes_buscador_alto">44dp</dimen>
     <dimen name="pacientes_buscador_radio">16dp</dimen>
     <dimen name="pacientes_buscador_padding">16dp</dimen>
     <dimen name="pacientes_buscador_icono">22dp</dimen>
@@ -82,5 +91,20 @@
     <!-- Advertencia de feriados -->
     <dimen name="feriado_aviso_radio">12dp</dimen>
     <dimen name="feriado_aviso_padding">12dp</dimen>
+
+    <!-- Etiquetas de estado de los turnos -->
+    <dimen name="turno_estado_radio">12dp</dimen>
+    <dimen name="turno_estado_padding_horizontal">8dp</dimen>
+    <dimen name="turno_estado_padding_vertical">2dp</dimen>
+    <dimen name="turno_estado_texto">12sp</dimen>
+    <dimen name="turno_estado_margen_superior">2dp</dimen>
+
+    <dimen name="turno_boton_borde">1dp</dimen>
+
+    <!-- Presentación de la hora del turno -->
+    <dimen name="turno_reloj_tamanio">18dp</dimen>
+    <dimen name="turno_divisor_ancho">1dp</dimen>
+    <dimen name="turno_divisor_alto">48dp</dimen>
+    <dimen name="turno_divisor_margen">6dp</dimen>
 
 </resources>

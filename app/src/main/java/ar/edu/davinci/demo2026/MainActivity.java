@@ -25,6 +25,11 @@ import com.google.firebase.auth.FirebaseUser;
 import android.net.Uri;
 import android.widget.ImageView;
 import com.bumptech.glide.Glide;
+import com.google.android.material.button.MaterialButton;
+import android.graphics.drawable.GradientDrawable;
+
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 
 
 
@@ -538,7 +543,72 @@ public class MainActivity extends AppCompatActivity {
                                         LinearLayout.LayoutParams.WRAP_CONTENT
                                 );
 
-                        tarjeta.addView(txtHora, parametrosHora);
+                        // Contenedor vertical para el reloj y la hora.
+                        LinearLayout contenedorHora = new LinearLayout(this);
+
+                        contenedorHora.setOrientation(LinearLayout.VERTICAL);
+                        contenedorHora.setGravity(android.view.Gravity.CENTER);
+
+// Ícono del reloj.
+                        ImageView imgReloj = new ImageView(this);
+                        imgReloj.setImageResource(R.drawable.ic_reloj_turno);
+                        imgReloj.setImportantForAccessibility(
+                                View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                        );
+
+                        int tamanioReloj = getResources().getDimensionPixelSize(
+                                R.dimen.turno_reloj_tamanio
+                        );
+
+                        LinearLayout.LayoutParams parametrosReloj =
+                                new LinearLayout.LayoutParams(
+                                        tamanioReloj,
+                                        tamanioReloj
+                                );
+
+                        parametrosReloj.bottomMargin =
+                                getResources().getDimensionPixelSize(
+                                        R.dimen.spacing_small
+                                );
+
+                        contenedorHora.addView(imgReloj, parametrosReloj);
+
+// Centramos la hora.
+                        txtHora.setGravity(android.view.Gravity.CENTER);
+
+                        contenedorHora.addView(
+                                txtHora,
+                                new LinearLayout.LayoutParams(
+                                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                                        LinearLayout.LayoutParams.WRAP_CONTENT
+                                )
+                        );
+
+                        tarjeta.addView(contenedorHora, parametrosHora);
+
+// Separador vertical.
+                        View divisorHora = new View(this);
+
+                        divisorHora.setBackgroundColor(
+                                getColor(R.color.agenda_filtro_inactivo)
+                        );
+
+                        LinearLayout.LayoutParams parametrosDivisor =
+                                new LinearLayout.LayoutParams(
+                                        getResources().getDimensionPixelSize(
+                                                R.dimen.turno_divisor_ancho
+                                        ),
+                                        getResources().getDimensionPixelSize(
+                                                R.dimen.turno_divisor_alto
+                                        )
+                                );
+
+                        parametrosDivisor.rightMargin =
+                                getResources().getDimensionPixelSize(
+                                        R.dimen.turno_divisor_margen
+                                );
+
+                        tarjeta.addView(divisorHora, parametrosDivisor);
 
                         // Contenedor de información.
                         LinearLayout informacion = new LinearLayout(this);
@@ -636,18 +706,76 @@ public class MainActivity extends AppCompatActivity {
                                 )
                         );
 
+                        // Colores según el estado del turno.
+                        int colorFondo;
+                        int colorTexto;
+
                         if ("Confirmado".equalsIgnoreCase(estado)) {
 
-                            txtEstado.setTextColor(
-                                    getColor(R.color.tempus_success)
-                            );
+                            colorFondo = R.color.turno_confirmado_fondo;
+                            colorTexto = R.color.turno_confirmado_texto;
+
+                        } else if ("Cancelado".equalsIgnoreCase(estado)) {
+
+                            colorFondo = R.color.turno_cancelado_fondo;
+                            colorTexto = R.color.turno_cancelado_texto;
 
                         } else {
 
-                            txtEstado.setTextColor(
-                                    getColor(R.color.tempus_warning)
-                            );
+                            colorFondo = R.color.turno_pendiente_fondo;
+                            colorTexto = R.color.turno_pendiente_texto;
                         }
+
+                        // Fondo redondeado de la etiqueta.
+                        GradientDrawable fondoEstado = new GradientDrawable();
+
+                        fondoEstado.setColor(getColor(colorFondo));
+
+                        fondoEstado.setCornerRadius(
+                                getResources().getDimension(
+                                        R.dimen.turno_estado_radio
+                                )
+                        );
+
+                        txtEstado.setBackground(fondoEstado);
+                        txtEstado.setTextColor(getColor(colorTexto));
+
+                        txtEstado.setTextSize(
+                                android.util.TypedValue.COMPLEX_UNIT_PX,
+                                getResources().getDimension(
+                                        R.dimen.turno_estado_texto
+                                )
+                        );
+
+                        // Espaciado interno de la etiqueta.
+                        int paddingHorizontal = getResources().getDimensionPixelSize(
+                                R.dimen.turno_estado_padding_horizontal
+                        );
+
+                        int paddingVertical = getResources().getDimensionPixelSize(
+                                R.dimen.turno_estado_padding_vertical
+                        );
+
+                        txtEstado.setPadding(
+                                paddingHorizontal,
+                                paddingVertical,
+                                paddingHorizontal,
+                                paddingVertical
+                        );
+
+                    // Ajustamos el ancho al contenido del texto.
+                        LinearLayout.LayoutParams parametrosEstado =
+                                new LinearLayout.LayoutParams(
+                                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                                        LinearLayout.LayoutParams.WRAP_CONTENT
+                                );
+
+                        parametrosEstado.topMargin =
+                                getResources().getDimensionPixelSize(
+                                        R.dimen.turno_estado_margen_superior
+                                );
+
+                        txtEstado.setLayoutParams(parametrosEstado);
 
                         informacion.addView(txtEstado);
                         // Contenedor horizontal para los botones del turno.
@@ -660,7 +788,13 @@ public class MainActivity extends AppCompatActivity {
                                 && !turnoYaPaso(fecha, hora)
                                 && "Pendiente".equalsIgnoreCase(estado)) {
 
-                            Button btnConfirmar = new Button(this);
+                            MaterialButton btnConfirmar = new MaterialButton(this);
+
+                            btnConfirmar.setCornerRadius(
+                                    getResources().getDimensionPixelSize(
+                                            R.dimen.turno_boton_radio
+                                    )
+                            );
 
                             btnConfirmar.setText(
                                     R.string.turno_confirmar
@@ -688,15 +822,14 @@ public class MainActivity extends AppCompatActivity {
                                     )
                             );
 
-                            // Tamaño compacto.
+                            // Tamaño adaptable al espacio disponible.
                             LinearLayout.LayoutParams parametrosBoton =
                                     new LinearLayout.LayoutParams(
-                                            getResources().getDimensionPixelSize(
-                                                    R.dimen.turno_boton_ancho
-                                            ),
+                                            0,
                                             getResources().getDimensionPixelSize(
                                                     R.dimen.turno_boton_alto
-                                            )
+                                            ),
+                                            1f
                                     );
 
                             parametrosBoton.topMargin =
@@ -711,6 +844,8 @@ public class MainActivity extends AppCompatActivity {
                             btnConfirmar.setMinimumHeight(0);
                             btnConfirmar.setMinWidth(0);
                             btnConfirmar.setMinimumWidth(0);
+                            btnConfirmar.setStateListAnimator(null);
+                            btnConfirmar.setElevation(0);
 
                             // Confirmamos el turno en Firebase.
                             btnConfirmar.setOnClickListener(v -> {
@@ -752,7 +887,13 @@ public class MainActivity extends AppCompatActivity {
                                 && ("Pendiente".equalsIgnoreCase(estado)
                                 || "Confirmado".equalsIgnoreCase(estado))) {
 
-                            Button btnCancelar = new Button(this);
+                            MaterialButton btnCancelar = new MaterialButton(this);
+
+                            btnCancelar.setCornerRadius(
+                                    getResources().getDimensionPixelSize(
+                                            R.dimen.turno_boton_radio
+                                    )
+                            );
 
                             btnCancelar.setText(R.string.turno_cancelar);
 
@@ -766,23 +907,30 @@ public class MainActivity extends AppCompatActivity {
                             btnCancelar.setAllCaps(false);
 
                             btnCancelar.setTextColor(
-                                    getColor(R.color.white)
+                                    getColor(R.color.tempus_primary)
                             );
 
                             btnCancelar.setBackgroundTintList(
-                                    android.content.res.ColorStateList.valueOf(
-                                            getColor(R.color.tempus_warning)
+                                    ColorStateList.valueOf(Color.TRANSPARENT)
+                            );
+
+                            btnCancelar.setStrokeColor(
+                                    getColorStateList(R.color.tempus_primary)
+                            );
+
+                            btnCancelar.setStrokeWidth(
+                                    getResources().getDimensionPixelSize(
+                                            R.dimen.turno_boton_borde
                                     )
                             );
 
                             LinearLayout.LayoutParams parametrosCancelar =
                                     new LinearLayout.LayoutParams(
-                                            getResources().getDimensionPixelSize(
-                                                    R.dimen.turno_boton_ancho
-                                            ),
+                                            0,
                                             getResources().getDimensionPixelSize(
                                                     R.dimen.turno_boton_alto
-                                            )
+                                            ),
+                                            1f
                                     );
 
                             parametrosCancelar.topMargin =
@@ -802,6 +950,8 @@ public class MainActivity extends AppCompatActivity {
                             btnCancelar.setMinimumHeight(0);
                             btnCancelar.setMinWidth(0);
                             btnCancelar.setMinimumWidth(0);
+                            btnCancelar.setStateListAnimator(null);
+                            btnCancelar.setElevation(0);
 
                             // Pedimos confirmación antes de cancelar.
                             btnCancelar.setOnClickListener(v -> {
@@ -849,7 +999,14 @@ public class MainActivity extends AppCompatActivity {
                             contenedorBotones.addView(btnCancelar);
                         }
 
-                        informacion.addView(contenedorBotones);
+                        informacion.addView(
+                                contenedorBotones,
+                                new LinearLayout.LayoutParams(
+                                        LinearLayout.LayoutParams.MATCH_PARENT,
+                                        LinearLayout.LayoutParams.WRAP_CONTENT
+                                )
+                        );
+
                         tarjeta.addView(informacion, parametrosInfo);
 
                         // Espacio entre tarjetas.

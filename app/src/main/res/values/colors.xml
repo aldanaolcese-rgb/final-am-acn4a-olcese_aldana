@@ -34,4 +34,14 @@
     <color name="feriado_background">#F5E8D2</color>
     <color name="feriado_texto">#91652D</color>
 
+    <!-- Estados de los turnos -->
+    <color name="turno_pendiente_fondo">#F5E8D2</color>
+    <color name="turno_pendiente_texto">#91652D</color>
+
+    <color name="turno_confirmado_fondo">#E4EEE5</color>
+    <color name="turno_confirmado_texto">#52805D</color>
+
+    <color name="turno_cancelado_fondo">#F4DFDF</color>
+    <color name="turno_cancelado_texto">#A86461</color>
+
 </resources>

@@ -49,7 +49,7 @@
                 android:id="@+id/btnAgregarPaciente"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/section_spacing"
+                android:layout_marginTop="@dimen/pacientes_separacion_secciones"
                 android:backgroundTint="@color/tempus_primary"
                 android:text="@string/pacientes_agregar"
                 android:textColor="@color/white" />
@@ -61,7 +61,7 @@
                 android:id="@+id/contenedorBuscador"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/pacientes_buscador_alto"
-                android:layout_marginTop="@dimen/section_spacing"
+                android:layout_marginTop="@dimen/pacientes_separacion_secciones"
                 android:background="@drawable/bg_buscador_pacientes"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
@@ -98,7 +98,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:layout_marginTop="@dimen/section_spacing" />
+                android:layout_marginTop="@dimen/pacientes_separacion_secciones" />
 
             <!-- MENSAJE CUANDO NO HAY PACIENTES -->
 
