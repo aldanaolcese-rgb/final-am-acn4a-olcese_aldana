@@ -26,6 +26,17 @@ import android.widget.RadioButton;
 import com.google.firebase.auth.FirebaseUser;
 import java.util.HashMap;
 import java.util.Map;
+import android.view.View;
+import android.widget.TextView;
+
+import java.util.List;
+
+import ar.edu.davinci.demo2026.api.Feriado;
+import ar.edu.davinci.demo2026.api.RetrofitClient;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class AgregarTurnoActivity extends AppCompatActivity {
 
@@ -37,6 +48,8 @@ public class AgregarTurnoActivity extends AppCompatActivity {
     private ArrayList<String> idsPacientes = new ArrayList<>();
     private String fechaSeleccionada = "";
     private String horaSeleccionada = "";
+    private TextView txtAvisoFeriado;
+    private Call<List<Feriado>> consultaFeriados;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +57,7 @@ public class AgregarTurnoActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_agregar_turno);
         spinnerPacientes = findViewById(R.id.spinnerPacientes);
+        txtAvisoFeriado = findViewById(R.id.txtAvisoFeriado);
         db = FirebaseFirestore.getInstance();
 
         cargarPacientes();
@@ -86,6 +100,8 @@ public class AgregarTurnoActivity extends AppCompatActivity {
                         );
 
                         btnSeleccionarFecha.setText(fechaVisible);
+                        // Consultamos si la fecha seleccionada es feriado.
+                        consultarFeriados(anioSeleccionado, fechaSeleccionada);
                     },
                     anio,
                     mes,
@@ -144,6 +160,89 @@ public class AgregarTurnoActivity extends AppCompatActivity {
     }
 
 
+    private void consultarFeriados(int anio, String fecha) {
+
+        // Cancelamos la consulta anterior si todavía está activa.
+        if (consultaFeriados != null) {
+            consultaFeriados.cancel();
+        }
+
+        // Mostramos un mensaje mientras consultamos la API.
+        txtAvisoFeriado.setText(R.string.turno_feriado_consultando);
+        txtAvisoFeriado.setVisibility(View.VISIBLE);
+
+        // Preparamos la petición a la API.
+        consultaFeriados = RetrofitClient
+                .getFeriadosApi()
+                .obtenerFeriados(anio);
+
+        consultaFeriados.enqueue(new Callback<List<Feriado>>() {
+
+            @Override
+            public void onResponse(
+                    Call<List<Feriado>> call,
+                    Response<List<Feriado>> response) {
+
+                // Ignoramos consultas anteriores o canceladas.
+                if (call != consultaFeriados || call.isCanceled()) {
+                    return;
+                }
+
+                if (response.isSuccessful() && response.body() != null) {
+
+                    boolean esFeriado = false;
+
+                    for (Feriado feriado : response.body()) {
+
+                        if (fecha.equals(feriado.getFecha())
+                                && feriado.isNacional()
+                                && feriado.esFeriadoPublico()) {
+
+                            esFeriado = true;
+                            break;
+                        }
+                    }
+
+                    if (esFeriado) {
+
+                        txtAvisoFeriado.setText(
+                                R.string.turno_feriado_aviso
+                        );
+
+                        txtAvisoFeriado.setVisibility(View.VISIBLE);
+
+                    } else {
+
+                        txtAvisoFeriado.setVisibility(View.GONE);
+                    }
+
+                } else {
+
+                    txtAvisoFeriado.setText(
+                            R.string.turno_feriado_error
+                    );
+
+                    txtAvisoFeriado.setVisibility(View.VISIBLE);
+                }
+            }
+
+            @Override
+            public void onFailure(
+                    Call<List<Feriado>> call,
+                    Throwable t) {
+
+                if (call != consultaFeriados || call.isCanceled()) {
+                    return;
+                }
+
+                txtAvisoFeriado.setText(
+                        R.string.turno_feriado_error
+                );
+
+                txtAvisoFeriado.setVisibility(View.VISIBLE);
+            }
+        });
+    }
     private void cargarPacientes() {
 
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
@@ -332,4 +431,13 @@ public class AgregarTurnoActivity extends AppCompatActivity {
     }
 
 
+    @Override
+    protected void onDestroy() {
+
+        if (consultaFeriados != null) {
+            consultaFeriados.cancel();
+        }
+
+        super.onDestroy();
+    }
 }

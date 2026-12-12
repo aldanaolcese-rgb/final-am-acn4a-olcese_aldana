@@ -221,4 +221,8 @@
 
     <string name="pacientes_cargar_error">Error al cargar pacientes: %1$s</string>
 
+    <!-- API de feriados -->
+    <string name="turno_feriado_aviso">La fecha seleccionada es feriado nacional.</string>
+    <string name="turno_feriado_consultando">Consultando feriados...</string>
+    <string name="turno_feriado_error">No se pudo verificar si la fecha es feriado.</string>
 </resources>

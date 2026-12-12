@@ -79,4 +79,8 @@
     <dimen name="pacientes_buscador_padding">16dp</dimen>
     <dimen name="pacientes_buscador_icono">22dp</dimen>
 
+    <!-- Advertencia de feriados -->
+    <dimen name="feriado_aviso_radio">12dp</dimen>
+    <dimen name="feriado_aviso_padding">12dp</dimen>
+
 </resources>

@@ -51,4 +51,10 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
     implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    // Retrofit: consumo de API REST
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+
+    // Conversión de respuestas JSON a objetos Java
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 }

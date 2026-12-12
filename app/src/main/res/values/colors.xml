@@ -30,4 +30,8 @@
     <color name="agenda_filtro_inactivo">#EDE1D9</color>
     <color name="agenda_filtro_texto_inactivo">#795550</color>
 
+    <!-- Advertencia de feriados -->
+    <color name="feriado_background">#F5E8D2</color>
+    <color name="feriado_texto">#91652D</color>
+
 </resources>
