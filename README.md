@@ -1,6 +1,6 @@
 # ⏳ TEMPUS – Sistema de Gestión de Turnos y Pacientes
 
-**Trabajo Práctico – Segundo Parcial**  
+**Trabajo Final – 2026**  
 **Materia:** Aplicaciones Móviles  
 **Carrera:** Analista de Sistemas  
 **Institución:** Instituto Leonardo Da Vinci
@@ -27,6 +27,8 @@ Cada usuario dispone de su propia agenda y sus propios pacientes, manteniendo lo
 - Implementar navegación entre pantallas e intercambio de información.
 - Aplicar validaciones para evitar el ingreso de datos incorrectos.
 - Mostrar estadísticas basadas en los turnos registrados.
+- Consumir una API REST externa para consultar feriados nacionales argentinos.
+- Facilitar la búsqueda de pacientes y la consulta de turnos por fecha y estado.
 
 ## ⚙️ Tecnologías utilizadas
 
@@ -38,6 +40,10 @@ Cada usuario dispone de su propia agenda y sus propios pacientes, manteniendo lo
 | Firebase Authentication | Registro, inicio y cierre de sesión |
 | Cloud Firestore | Almacenamiento de pacientes y turnos |
 | Glide | Carga de imágenes desde URL |
+| Retrofit | Consumo de la API REST de feriados |
+| Gson | Conversión de respuestas JSON a objetos Java |
+| Nager.Date | Consulta de feriados nacionales argentinos |
+| Material Components | Componentes y botones personalizados |
 | SharedPreferences | Almacenamiento de preferencias locales |
 | Gradle | Gestión de dependencias y compilación |
 | Git y GitHub | Control de versiones |
@@ -55,10 +61,14 @@ Cada usuario dispone de su propia agenda y sus propios pacientes, manteniendo lo
 
 ### 📅 Agenda principal
 
-- Visualización de la fecha actual.
+- Visualización dinámica de la fecha actual.
 - Resumen de turnos del día.
 - Listado de turnos registrados.
 - Ordenamiento de turnos por fecha y hora.
+- Filtros de Próximos, Historial y Cancelados.
+- Próximos turnos ordenados de forma ascendente; historial y cancelados de forma descendente.
+- Mensajes informativos cuando no hay turnos en la categoría seleccionada.
+- Restricción de las acciones de confirmación y cancelación a los turnos futuros que correspondan.
 - Identificación de turnos pendientes, confirmados y cancelados.
 - Confirmación y cancelación de turnos.
 - Acceso al formulario para crear nuevos turnos.
@@ -68,6 +78,9 @@ Cada usuario dispone de su propia agenda y sus propios pacientes, manteniendo lo
 
 - Registro de pacientes.
 - Consulta de pacientes registrados.
+- Búsqueda por nombre, apellido o DNI mientras el usuario escribe.
+- Búsqueda sin distinguir mayúsculas, minúsculas ni acentos.
+- Filtrado en memoria de los pacientes obtenidos desde Firestore, sin realizar una consulta por cada letra ingresada.
 - Edición de información.
 - Eliminación de pacientes.
 - Visualización de pacientes mediante tarjetas.
@@ -80,6 +93,9 @@ Cada usuario dispone de su propia agenda y sus propios pacientes, manteniendo lo
 - Selección de fecha y horario.
 - Selección de modalidad presencial o virtual.
 - Validación de fechas y horarios futuros.
+- Consulta automática de feriados nacionales argentinos al seleccionar una fecha.
+- Advertencia informativa si la fecha es feriado, sin impedir el registro del turno.
+- Mensaje informativo si no se puede verificar la fecha mediante la API.
 - Registro de turnos en Cloud Firestore.
 - Asignación del estado inicial **Pendiente**.
 - Modificación del estado mediante confirmación o cancelación.
@@ -138,6 +154,7 @@ Inicio de sesión
             ├── Agregar turno
             │
             ├── Pacientes
+            │      ├── Buscar paciente
             │      ├── Agregar paciente
             │      ├── Editar paciente
             │      ├── Eliminar paciente
@@ -240,7 +257,11 @@ app/
 │   │   ├── AgregarPacienteActivity.java
 │   │   ├── AgregarTurnoActivity.java
 │   │   ├── EstadisticasActivity.java
-│   │   └── ConfiguracionActivity.java
+│   │   ├── ConfiguracionActivity.java
+│   │   └── api/
+│   │       ├── Feriado.java
+│   │       ├── FeriadosApi.java
+│   │       └── RetrofitClient.java
 │   │
 │   ├── res/
 │   │   ├── layout/
@@ -281,6 +302,10 @@ Se incorporaron tarjetas con bordes redondeados, botones personalizados, íconos
 
 El diseño busca ofrecer una experiencia sencilla, con una distribución clara de los elementos y acceso directo a las funciones principales.
 
+Las tarjetas de pacientes y turnos utilizan espaciados compactos. En Agenda, la hora se acompaña de un ícono de reloj y un separador vertical. Los estados se distinguen mediante etiquetas de colores: amarillo cálido para Pendiente, verde para Confirmado y rosa para Cancelado.
+
+Los botones de Confirmar y Cancelar se adaptan al espacio disponible: Confirmar utiliza un fondo de color y Cancelar un borde con fondo transparente. Los botones de las tarjetas de pacientes mantienen esquinas redondeadas.
+
 El logo de Tempus incorpora un reloj de arena como representación del tiempo y la organización.
 
 ## 🖼️ Carga de imágenes
@@ -293,13 +318,37 @@ Si la imagen no puede cargarse, se utiliza una imagen local de respaldo.
 
 ---
 
+## 🌐 Integración con API externa de feriados
+
+Tempus consume la API REST pública de Nager.Date mediante Retrofit y Gson para consultar los feriados de Argentina según el año seleccionado.
+
+**Endpoint utilizado (ejemplo para 2026):**
+
+```http
+GET https://nagerholidays.com/api/v4/Holidays/AR/2026
+```
+
+Al seleccionar una fecha, la aplicación realiza una petición asíncrona y compara la fecha elegida con los feriados públicos nacionales recibidos en formato JSON. Si encuentra una coincidencia, muestra una advertencia en español debajo del selector de fecha. La advertencia no impide guardar el turno.
+
+Si la consulta falla, se informa que no fue posible verificar el feriado. Las consultas anteriores se cancelan al cambiar de fecha o cerrar la pantalla. No se envían datos personales de pacientes a esta API.
+
+### Clases utilizadas
+
+| Archivo | Responsabilidad |
+|---|---|
+| `Feriado.java` | Representa los datos de cada feriado recibido |
+| `FeriadosApi.java` | Define la petición GET y el parámetro del año |
+| `RetrofitClient.java` | Configura la URL base y el conversor Gson |
+
+---
+
 ## 🚀 Instalación y ejecución
 
 ### Requisitos
 
 - Android Studio.
 - JDK compatible con la configuración Gradle del proyecto.
-- Emulador Android o dispositivo físico compatible.
+- Emulador Android o dispositivo físico con Android 7.0 (API 24) o superior.
 - Conexión a Internet.
 - Acceso a los servicios de Firebase utilizados por la aplicación.
 
@@ -376,6 +425,14 @@ Durante el desarrollo se contemplaron los siguientes escenarios:
 | Validar fecha | Impedir turnos con fecha u horario anterior al actual |
 | Confirmar turno | Actualizar el estado a Confirmado |
 | Cancelar turno | Actualizar el estado a Cancelado |
+| Buscar paciente | Filtrar por nombre, apellido o DNI |
+| Búsqueda sin acentos | Encontrar coincidencias sin distinguir acentos ni mayúsculas |
+| Filtros de Agenda | Separar próximos turnos, historial y cancelados |
+| Turnos pasados | No mostrar acciones de confirmación o cancelación |
+| Consulta de feriados | Mostrar una advertencia al seleccionar un feriado nacional |
+| Fecha no feriada | Ocultar la advertencia al recibir una respuesta válida sin coincidencias |
+| Error de API | Informar que no se pudo verificar la fecha |
+| Guardar en feriado | Permitir registrar el turno pese a la advertencia |
 | Estadísticas | Calcular los resultados a partir de los turnos |
 | Separación de usuarios | Impedir el acceso a datos de otras cuentas |
 
@@ -385,11 +442,11 @@ Durante el desarrollo se contemplaron los siguientes escenarios:
 
 Tempus integra interfaces desarrolladas en XML, lógica programada en Java y servicios de Firebase para ofrecer una aplicación funcional de administración de turnos.
 
-El proyecto incorpora navegación entre pantallas, formularios, validaciones, persistencia de información, autenticación y estadísticas.
+El proyecto incorpora navegación entre pantallas, formularios, validaciones, persistencia de información, autenticación, estadísticas, búsqueda de pacientes, filtros de agenda y consumo de una API REST externa.
 
 Además, utiliza Git y GitHub para registrar el proceso de desarrollo y mantener el control de versiones.
 
 
 **Instituto Leonardo Da Vinci**  
 **Analista de Sistemas – Aplicaciones Móviles**  
-**Segundo Parcial – 2026**
+**Trabajo Final – 2026**
