@@ -25,12 +25,24 @@ import androidx.appcompat.app.AlertDialog;
 import android.widget.ImageButton;
 import android.view.Gravity;
 
+import android.widget.EditText;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.text.Normalizer;
+
 public class PacientesActivity extends AppCompatActivity {
 
     private LinearLayout contenedorPacientes;
     private TextView txtSinPacientes;
     private FirebaseFirestore db;
 
+    private EditText edtBuscarPaciente;
+
+    private final List<QueryDocumentSnapshot> listaPacientes =
+            new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +54,10 @@ public class PacientesActivity extends AppCompatActivity {
         // Conectamos la lista de pacientes con el XML.
         contenedorPacientes = findViewById(R.id.contenedorPacientes);
         txtSinPacientes = findViewById(R.id.txtSinPacientes);
+
+        edtBuscarPaciente = findViewById(R.id.edtBuscarPaciente);
+
+        configurarBuscador();
 
         // Inicializamos Firebase Firestore.
         db = FirebaseFirestore.getInstance();
@@ -118,13 +134,108 @@ public class PacientesActivity extends AppCompatActivity {
     }
 
 
+    private void configurarBuscador() {
+
+        edtBuscarPaciente.addTextChangedListener(new TextWatcher() {
+
+            @Override
+            public void beforeTextChanged(
+                    CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(
+                    CharSequence s, int start, int before, int count) {
+
+                filtrarPacientes(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
+    private String normalizarTexto(String texto) {
+
+        if (texto == null) {
+            return "";
+        }
+
+        return Normalizer.normalize(
+                        texto,
+                        Normalizer.Form.NFD
+                )
+                .replaceAll("\\p{M}", "")
+                .toLowerCase(Locale.ROOT)
+                .trim();
+    }
+
+    private void filtrarPacientes(String busqueda) {
+
+        contenedorPacientes.removeAllViews();
+
+        String textoBuscado = normalizarTexto(busqueda);
+
+        int cantidadResultados = 0;
+
+        for (QueryDocumentSnapshot documento : listaPacientes) {
+
+            String nombre = documento.getString("nombre");
+            String dni = documento.getString("dni");
+            String telefono = documento.getString("telefono");
+            String correo = documento.getString("correo");
+
+            String pacienteId = documento.getId();
+
+            boolean coincideNombre =
+                    normalizarTexto(nombre).contains(textoBuscado);
+
+            boolean coincideDni =
+                    normalizarTexto(dni).contains(textoBuscado);
+
+            if (coincideNombre || coincideDni) {
+
+                crearTarjetaPaciente(
+                        pacienteId,
+                        nombre,
+                        dni,
+                        telefono,
+                        correo
+                );
+
+                cantidadResultados++;
+            }
+        }
+
+        if (cantidadResultados == 0) {
+
+            if (listaPacientes.isEmpty()) {
+
+                txtSinPacientes.setText(R.string.pacientes_vacio);
+
+            } else {
+
+                txtSinPacientes.setText(
+                        R.string.pacientes_sin_resultados
+                );
+            }
+
+            txtSinPacientes.setVisibility(View.VISIBLE);
+
+        } else {
+
+            txtSinPacientes.setVisibility(View.GONE);
+        }
+    }
     private void cargarPacientes() {
 
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
             return;
         }
 
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String uid = FirebaseAuth.getInstance()
+                .getCurrentUser().getUid();
 
         db.collection("usuarios")
                 .document(uid)
@@ -132,40 +243,28 @@ public class PacientesActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(documentos -> {
 
-                    // Limpiamos la lista para evitar tarjetas repetidas.
-                    contenedorPacientes.removeAllViews();
-
-                    if (documentos.isEmpty()) {
-                        txtSinPacientes.setVisibility(View.VISIBLE);
-                        return;
-                    }
-
-                    txtSinPacientes.setVisibility(View.GONE);
+                    // Actualizamos la lista de pacientes en memoria.
+                    listaPacientes.clear();
 
                     for (QueryDocumentSnapshot documento : documentos) {
 
-                        String nombre = documento.getString("nombre");
-                        String dni = documento.getString("dni");
-                        String telefono = documento.getString("telefono");
-                        String correo = documento.getString("correo");
-
-                        // Obtenemos el ID del paciente en Firestore.
-                        String pacienteId = documento.getId();
-
-                        crearTarjetaPaciente(
-                                pacienteId,
-                                nombre,
-                                dni,
-                                telefono,
-                                correo
-                        );
+                        listaPacientes.add(documento);
                     }
+
+                    // Aplicamos la búsqueda actual.
+                    filtrarPacientes(
+                            edtBuscarPaciente.getText().toString()
+                    );
 
                 })
                 .addOnFailureListener(e -> {
+
                     Toast.makeText(
                             this,
-                            "Error al cargar pacientes: " + e.getMessage(),
+                            getString(
+                                    R.string.pacientes_cargar_error,
+                                    e.getMessage()
+                            ),
                             Toast.LENGTH_LONG
                     ).show();
                 });

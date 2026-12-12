@@ -55,6 +55,42 @@
                 android:textColor="@color/white" />
 
 
+            <!-- BUSCADOR DE PACIENTES -->
+
+            <LinearLayout
+                android:id="@+id/contenedorBuscador"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/pacientes_buscador_alto"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:background="@drawable/bg_buscador_pacientes"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/pacientes_buscador_padding"
+                android:paddingEnd="@dimen/pacientes_buscador_padding">
+
+                <ImageView
+                    android:layout_width="@dimen/pacientes_buscador_icono"
+                    android:layout_height="@dimen/pacientes_buscador_icono"
+                    android:src="@android:drawable/ic_menu_search"
+                    android:contentDescription="@string/pacientes_buscar_descripcion"
+                    app:tint="@color/tempus_primary" />
+
+                <EditText
+                    android:id="@+id/edtBuscarPaciente"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/spacing_medium"
+                    android:background="@null"
+                    android:hint="@string/pacientes_buscar"
+                    android:textColor="@color/tempus_text_primary"
+                    android:textColorHint="@color/tempus_text_secondary"
+                    android:textSize="@dimen/text_size_normal"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:imeOptions="actionSearch" />
+
+            </LinearLayout>
             <!-- LISTA DE PACIENTES GUARDADOS EN FIREBASE -->
 
             <LinearLayout

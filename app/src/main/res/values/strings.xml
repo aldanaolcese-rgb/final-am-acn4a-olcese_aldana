@@ -214,4 +214,11 @@
     <string name="agenda_sin_historial">No hay turnos anteriores.</string>
     <string name="agenda_sin_cancelados">No hay turnos cancelados.</string>
 
+    <!-- Buscador de pacientes -->
+    <string name="pacientes_buscar">Buscar por nombre o DNI</string>
+    <string name="pacientes_sin_resultados">No se encontraron pacientes.</string>
+    <string name="pacientes_buscar_descripcion">Buscar paciente</string>
+
+    <string name="pacientes_cargar_error">Error al cargar pacientes: %1$s</string>
+
 </resources>

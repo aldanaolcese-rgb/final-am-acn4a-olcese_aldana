@@ -73,4 +73,10 @@
     <dimen name="agenda_filtro_texto">12sp</dimen>
     <dimen name="agenda_filtro_separacion">4dp</dimen>
 
+    <!-- Buscador de pacientes -->
+    <dimen name="pacientes_buscador_alto">52dp</dimen>
+    <dimen name="pacientes_buscador_radio">16dp</dimen>
+    <dimen name="pacientes_buscador_padding">16dp</dimen>
+    <dimen name="pacientes_buscador_icono">22dp</dimen>
+
 </resources>
