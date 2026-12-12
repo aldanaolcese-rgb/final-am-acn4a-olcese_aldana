@@ -204,4 +204,14 @@
     <string name="paciente_telefono_formato">Teléfono: %1$s</string>
     <string name="paciente_correo_formato">Correo: %1$s</string>
 
+    <!-- Filtros de Agenda -->
+    <string name="agenda_titulo_turnos">Turnos</string>
+    <string name="agenda_filtro_proximos">Próximos</string>
+    <string name="agenda_filtro_historial">Historial</string>
+    <string name="agenda_filtro_cancelados">Cancelados</string>
+
+    <string name="agenda_sin_proximos">No hay próximos turnos.</string>
+    <string name="agenda_sin_historial">No hay turnos anteriores.</string>
+    <string name="agenda_sin_cancelados">No hay turnos cancelados.</string>
+
 </resources>

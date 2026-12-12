@@ -30,7 +30,13 @@ import com.bumptech.glide.Glide;
 
 public class MainActivity extends AppCompatActivity {
 
+    private enum FiltroTurnos {
+        PROXIMOS,
+        HISTORIAL,
+        CANCELADOS
+    }
 
+    private FiltroTurnos filtroActual = FiltroTurnos.PROXIMOS;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         actualizarFechaActual();
+        configurarFiltrosTurnos();
 
 
         // Obtenemos el usuario que inició sesión.
@@ -175,6 +182,98 @@ public class MainActivity extends AppCompatActivity {
 
         txtFecha.setText(fechaActual);
     }
+
+    private void configurarFiltrosTurnos() {
+
+        Button btnFiltroProximos =
+                findViewById(R.id.btnFiltroProximos);
+
+        Button btnFiltroHistorial =
+                findViewById(R.id.btnFiltroHistorial);
+
+        Button btnFiltroCancelados =
+                findViewById(R.id.btnFiltroCancelados);
+
+        btnFiltroProximos.setOnClickListener(v -> {
+            filtroActual = FiltroTurnos.PROXIMOS;
+            actualizarEstiloFiltros();
+            cargarTurnos();
+        });
+
+        btnFiltroHistorial.setOnClickListener(v -> {
+            filtroActual = FiltroTurnos.HISTORIAL;
+            actualizarEstiloFiltros();
+            cargarTurnos();
+        });
+
+        btnFiltroCancelados.setOnClickListener(v -> {
+            filtroActual = FiltroTurnos.CANCELADOS;
+            actualizarEstiloFiltros();
+            cargarTurnos();
+        });
+
+        actualizarEstiloFiltros();
+    }
+
+    private void actualizarEstiloFiltros() {
+
+        Button[] botones = {
+                findViewById(R.id.btnFiltroProximos),
+                findViewById(R.id.btnFiltroHistorial),
+                findViewById(R.id.btnFiltroCancelados)
+        };
+
+        FiltroTurnos[] filtros = {
+                FiltroTurnos.PROXIMOS,
+                FiltroTurnos.HISTORIAL,
+                FiltroTurnos.CANCELADOS
+        };
+
+        for (int i = 0; i < botones.length; i++) {
+
+            boolean seleccionado = filtroActual == filtros[i];
+
+            botones[i].setBackgroundTintList(
+                    android.content.res.ColorStateList.valueOf(
+                            getColor(seleccionado
+                                    ? R.color.tempus_primary
+                                    : R.color.agenda_filtro_inactivo)
+                    )
+            );
+
+            botones[i].setTextColor(
+                    getColor(seleccionado
+                            ? R.color.white
+                            : R.color.agenda_filtro_texto_inactivo)
+            );
+        }
+    }
+
+    private boolean turnoYaPaso(String fecha, String hora) {
+
+        if (fecha == null || hora == null) {
+            return true;
+        }
+
+        java.text.SimpleDateFormat formato =
+                new java.text.SimpleDateFormat(
+                        "yyyy-MM-dd HH:mm",
+                        java.util.Locale.US
+                );
+
+        formato.setLenient(false);
+
+        try {
+
+            java.util.Date fechaHoraTurno =
+                    formato.parse(fecha + " " + hora);
+
+            return fechaHoraTurno.before(new java.util.Date());
+
+        } catch (java.text.ParseException e) {
+            return true;
+        }
+    }
     private void cargarTurnos() {
 
         // Verificamos que exista una sesión activa.
@@ -274,7 +373,36 @@ public class MainActivity extends AppCompatActivity {
                             new java.util.ArrayList<>();
 
                     for (QueryDocumentSnapshot documento : documentos) {
-                        turnosOrdenados.add(documento);
+
+                        String fecha = documento.getString("fecha");
+                        String hora = documento.getString("hora");
+                        String estado = documento.getString("estado");
+
+                        boolean cancelado =
+                                "Cancelado".equalsIgnoreCase(estado);
+
+                        boolean pasado = turnoYaPaso(fecha, hora);
+
+                        switch (filtroActual) {
+
+                            case PROXIMOS:
+                                if (!cancelado && !pasado) {
+                                    turnosOrdenados.add(documento);
+                                }
+                                break;
+
+                            case HISTORIAL:
+                                if (!cancelado && pasado) {
+                                    turnosOrdenados.add(documento);
+                                }
+                                break;
+
+                            case CANCELADOS:
+                                if (cancelado) {
+                                    turnosOrdenados.add(documento);
+                                }
+                                break;
+                        }
                     }
 
                         // Ordenamos primero por fecha y después por hora.
@@ -292,8 +420,60 @@ public class MainActivity extends AppCompatActivity {
                         String fechaHora2 = (fecha2 != null ? fecha2 : "")
                                 + " " + (hora2 != null ? hora2 : "");
 
-                        return fechaHora1.compareTo(fechaHora2);
+                        if (filtroActual == FiltroTurnos.PROXIMOS) {
+                            return fechaHora1.compareTo(fechaHora2);
+                        }
+
+                        return fechaHora2.compareTo(fechaHora1);
                     });
+
+                    // Mostramos un mensaje si la categoría no tiene turnos.
+                    if (turnosOrdenados.isEmpty()) {
+
+                        TextView txtSinTurnos = new TextView(this);
+
+                        switch (filtroActual) {
+
+                            case PROXIMOS:
+                                txtSinTurnos.setText(R.string.agenda_sin_proximos);
+                                break;
+
+                            case HISTORIAL:
+                                txtSinTurnos.setText(R.string.agenda_sin_historial);
+                                break;
+
+                            case CANCELADOS:
+                                txtSinTurnos.setText(R.string.agenda_sin_cancelados);
+                                break;
+                        }
+
+                        txtSinTurnos.setTextColor(
+                                getColor(R.color.tempus_text_secondary)
+                        );
+
+                        txtSinTurnos.setTextSize(
+                                android.util.TypedValue.COMPLEX_UNIT_PX,
+                                getResources().getDimension(R.dimen.text_size_normal)
+                        );
+
+                        txtSinTurnos.setGravity(android.view.Gravity.CENTER);
+
+                        LinearLayout.LayoutParams parametrosMensaje =
+                                new LinearLayout.LayoutParams(
+                                        LinearLayout.LayoutParams.MATCH_PARENT,
+                                        LinearLayout.LayoutParams.WRAP_CONTENT
+                                );
+
+                        parametrosMensaje.topMargin =
+                                getResources().getDimensionPixelSize(
+                                        R.dimen.section_spacing
+                                );
+
+                        contenedorTurnos.addView(
+                                txtSinTurnos,
+                                parametrosMensaje
+                        );
+                    }
 
                     // Creamos las tarjetas de los turnos.
                     for (QueryDocumentSnapshot documento : turnosOrdenados) {
@@ -475,8 +655,10 @@ public class MainActivity extends AppCompatActivity {
                         contenedorBotones.setOrientation(LinearLayout.HORIZONTAL);
                         contenedorBotones.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
-                        // Botón Confirmar: solo para turnos pendientes.
-                        if ("Pendiente".equalsIgnoreCase(estado)) {
+                        // Solo permitimos confirmar turnos pendientes que no hayan pasado.
+                        if (filtroActual == FiltroTurnos.PROXIMOS
+                                && !turnoYaPaso(fecha, hora)
+                                && "Pendiente".equalsIgnoreCase(estado)) {
 
                             Button btnConfirmar = new Button(this);
 
@@ -564,9 +746,11 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-                        // Botón Cancelar para turnos pendientes o confirmados.
-                        if ("Pendiente".equalsIgnoreCase(estado)
-                                || "Confirmado".equalsIgnoreCase(estado)) {
+                        // Solo permitimos cancelar turnos próximos.
+                        if (filtroActual == FiltroTurnos.PROXIMOS
+                                && !turnoYaPaso(fecha, hora)
+                                && ("Pendiente".equalsIgnoreCase(estado)
+                                || "Confirmado".equalsIgnoreCase(estado))) {
 
                             Button btnCancelar = new Button(this);
 

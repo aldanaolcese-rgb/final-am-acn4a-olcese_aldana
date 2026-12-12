@@ -68,4 +68,9 @@
 
     <dimen name="login_logo_height">160dp</dimen>
 
+    <!-- Filtros de Agenda -->
+    <dimen name="agenda_filtro_alto">48dp</dimen>
+    <dimen name="agenda_filtro_texto">12sp</dimen>
+    <dimen name="agenda_filtro_separacion">4dp</dimen>
+
 </resources>

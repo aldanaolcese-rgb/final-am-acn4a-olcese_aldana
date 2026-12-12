@@ -26,4 +26,8 @@
 
     <color name="tempus_divider">#E9DFDA</color>
 
+    <!-- Filtros de Agenda -->
+    <color name="agenda_filtro_inactivo">#EDE1D9</color>
+    <color name="agenda_filtro_texto_inactivo">#795550</color>
+
 </resources>
